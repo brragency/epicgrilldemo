@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epic Market & Grill</title>
+<meta name="description" content="Family-owned grill & market in Chantilly, VA. Made-to-order breakfast burritos, burgers, Philly steaks, tacos & pupusas. 4.7★ on Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Epic Market & Grill","telephone":"+1-703-327-9491","address":{"@type":"PostalAddress","streetAddress":"25350 Pleasant Valley Rd STE 100","addressLocality":"Chantilly","addressRegion":"VA","postalCode":"20152","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.9154529,"longitude":-77.4724245},"servesCuisine":["American","Salvadoran","Mexican"],"priceRange":"$$","acceptsReservations":false,"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"07:00","closes":"16:00"}]}</script>
+<style>
+/* VOICE: warm neighborhood grill — fast, friendly, generous, no fuss
+   IDEA: the counter menu board + the paper pickup ticket
+   PICTURE: a drawn platter of the house hits (burrito, pupusas, tacos, coffee) on a terracotta field
+   COLOUR and TYPE: client palette — cream, charcoal, chili terracotta, herb green, amber stars; Archivo 800/900 + Inter
+   LAYOUT: sticky nav, full-bleed hero band, swipe rail of favorites, story cards, tabbed menu board, pickup bag drawer */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF8F5,#16120F);--ink:light-dark(#1C1917,#F3EEE8);--card:light-dark(#FFFFFF,#221C18);--line:light-dark(#E8E1D7,#3A302A);
+--mute:light-dark(#6B625A,#B5AA9F);--chili:light-dark(#C84B31,#E2603F);--herb:light-dark(#2D6A4F,#63B18B);--amber:#E0A23B;--soft:light-dark(#F3ECE2,#1E1915);--dark:#1C1917}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900}h3{font-size:19px;font-weight:800}
+a{color:inherit}button,input,select,textarea{font:inherit}
+.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(40px,5vw,80px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid transparent;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.go{background:var(--chili);color:#fff}.go:hover{filter:brightness(1.08)}
+.ghost{background:transparent;border-color:currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 19px/1 Archivo,sans-serif}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--chili);color:#fff;font-size:20px}
+.links{display:flex;gap:20px;margin-left:auto}.links a{text-decoration:none;font-weight:600;font-size:15px}.links a:hover{color:var(--chili)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--ink);padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bagbtn{position:relative}.bagbtn i{position:absolute;top:-6px;right:-6px;background:var(--amber);color:var(--dark);font:800 12px/20px Inter;min-width:20px;height:20px;border-radius:10px;font-style:normal}
+.bagbtn i:empty{display:none}
+@media(max-width:900px){.links,.nav .hideS{display:none}.nav{gap:10px}.lang{margin-left:auto}}
+/* hero */
+.hero{background:var(--dark);color:#FAF8F5;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:600;font-size:14px}
+.stars{color:var(--amber);letter-spacing:1px}
+.hero h1{font-size:clamp(36px,5.2vw,62px);font-weight:900;margin:18px 0 16px}
+.hero h1 em{font-style:normal;color:#F4A58C}
+.hero p.lede{font-size:18px;max-width:34em;color:#E7DFD6;margin:0 0 22px}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:24px;font-size:14px;color:#D8CFC5}
+.dot{display:inline-flex;align-items:center;gap:7px;font-weight:700;padding:5px 12px;border-radius:999px;background:#2D6A4F;color:#fff}
+.dot.closed{background:#5A4A40}
+.dot:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ctas .ghost{color:#FAF8F5}
+.callline{margin-top:14px;font-size:15px;color:#D8CFC5}.callline a{color:#fff;font-weight:700}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#D8CFC5}
+.trust span{display:flex;align-items:center;gap:6px}.trust .ico{color:#7CC9A2}
+.platter{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.platter{max-width:460px;margin:0 auto}}
+/* favorites rail */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head p{margin:8px 0 0;color:var(--mute);max-width:40em}
+.arrows{display:flex;gap:8px}.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.rail>*{scroll-snap-align:start;flex:0 0 clamp(250px,30%,340px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(28,25,23,.45)}
+.ph{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(140deg,#F6E3D2,#E9B79E 60%,#C84B31);color:#7A2E1C}
+.ph svg{width:64px;height:64px;stroke-width:1.5}
+.ph small{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:600;color:#5E2516;background:rgba(255,255,255,.7);padding:2px 8px;border-radius:6px}
+.badge{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--dark);color:#fff}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body p{margin:0;color:var(--mute);font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.price{font-weight:800;font-size:17px;white-space:nowrap}.price.na{font-weight:500;font-size:14px;color:var(--mute)}
+.add{min-height:44px;padding:0 16px;font-size:14px}
+/* reviews */
+.revs{background:var(--soft)}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.score b{font:900 clamp(48px,6vw,68px)/1 Archivo,sans-serif}
+.score .stars{font-size:22px}.score a{font-weight:600;color:var(--chili)}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.story h3{font-size:22px}.who{font-size:14px;color:var(--mute)}.story p{margin:0}
+.story a{margin-top:auto;font-weight:700;color:var(--chili);text-decoration:none}
+.chipline{display:flex;gap:10px;align-items:center}
+.mini{width:52px;height:52px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#F6E3D2,#E9B79E);color:#7A2E1C}.mini svg{width:28px;height:28px}
+.quotes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;padding-bottom:8px}
+.quotes>div{scroll-snap-align:start;flex:0 0 clamp(260px,32%,380px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px}
+.quotes p{margin:6px 0}.quotes small{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:880px){.stories{grid-template-columns:1fr}}
+/* menu */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:61px;z-index:5;background:var(--bg)}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tip{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:15px}.tip:empty{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
+.mcard{cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0}
+.mcard .ph{aspect-ratio:auto;height:8px;background:var(--chili)}.mcard .ph svg,.mcard .ph small{display:none}
+.mcard.photo .ph{height:auto;aspect-ratio:16/9}.mcard.photo .ph svg,.mcard.photo .ph small{display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--herb) 14%,transparent);color:var(--herb)}
+.tag.hot{background:color-mix(in srgb,var(--chili) 14%,transparent);color:var(--chili)}
+.menubar{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:16px;background:var(--dark);color:#FAF8F5}
+.menubar a{color:#fff;font-weight:700}
+/* catering */
+.cat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.offers{display:grid;gap:12px;margin:22px 0}
+.offer{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.offer .mini{width:46px;height:46px}
+.quote{border-left:4px solid var(--amber);padding:6px 14px;font-weight:600}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}
+.err{color:var(--chili);font-size:13px;font-weight:600;min-height:0}
+.ok{grid-column:1/-1;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--herb) 14%,transparent)}
+@media(max-width:820px){.cat .wrap{grid-template-columns:1fr}}@media(max-width:520px){form{grid-template-columns:1fr}}
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#EDE6DA}
+.map svg{display:block;width:100%;height:auto}
+.livemap{display:block;width:100%;height:clamp(320px,45vw,440px);border:0;border-radius:20px;background:#EDE6DA}
+table{width:100%;border-collapse:collapse;margin:14px 0}td{padding:9px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap}
+tr.today td{font-weight:800;color:var(--chili)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips span{padding:6px 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:600}
+@media(max-width:820px){.visit .wrap{grid-template-columns:1fr}}
+.final{background:var(--chili);color:#fff;text-align:center}
+.final h2{color:#fff}.final .ctas{justify-content:center;margin-top:20px}.final .ghost{color:#fff}.final .go{background:#fff;color:#C84B31}
+footer{background:var(--dark);color:#D8CFC5;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}footer h3{color:#fff;font-size:16px;margin-bottom:8px}footer a{color:#fff}
+/* drawers */
+.scrim{position:fixed;inset:0;background:rgba(20,16,14,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:50;transform:translateX(102%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh button,.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.db{padding:20px;overflow-y:auto;flex:1;display:grid;gap:16px;align-content:start}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--card)}
+.opts input{width:auto;min-height:0;accent-color:var(--chili)}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line small{color:var(--mute);grid-column:1}
+.line .qty{grid-column:1/-1}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+.ticket{background:var(--card);border:1px dashed var(--mute);border-radius:12px;padding:14px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace}
+/* mobile action bar */
+.mbar{display:none}
+@media(max-width:768px){.mbar{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.mbar .btn{padding:0 8px;font-size:14px}.mbar .ghost{color:var(--ink);border-color:var(--line)}body{padding-bottom:72px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="c-bk" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></symbol>
+<symbol id="c-gr" viewBox="0 0 24 24"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14h18M4 17h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></symbol>
+<symbol id="c-hs" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0z"/><path d="M7 13c1-1 2 1 3 0s2 1 3 0 2 1 3 0"/></symbol>
+<symbol id="c-sl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 12c0-4 2-7 6-8-1 4-3 6-6 8zM12 12c-1-3-3-5-6-5 0 3 2 5 6 5z"/></symbol>
+</svg>
+
+<header>
+ <nav class="nav" aria-label="Main">
+  <a class="logo" href="#top"><b>E</b>Epic Market &amp; Grill</a>
+  <div class="links"><a href="#menu" data-i="nMenu">Menu</a><a href="#catering" data-i="nCat">Catering &amp; Market</a><a href="#reviews" data-i="nRev">Reviews</a><a href="#visit" data-i="nVisit">Hours &amp; Location</a></div>
+  <div class="lang" role="group" aria-label="Language"><button aria-pressed="true" data-lang="en">EN</button><button aria-pressed="false" data-lang="es">ES</button></div>
+  <button class="btn go bagbtn" data-open-bag data-cta="nav-order"><svg class="ico"><use href="#i-bag"/></svg><span data-i="order">Order Pickup</span><i id="bagCount"></i></button>
+ </nav>
+</header>
+
+<main id="top">
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <span class="pill"><span class="stars">★★★★★</span> <span><b>4.7</b> <span data-i="onG">on Google · 200+ reviews</span></span></span>
+   <h1 data-i="h1">Hearty breakfasts, grilled classics &amp; <em>authentic Salvadoran</em> favorites</h1>
+   <p class="lede" data-i="lede">Made fresh to order in Chantilly — big portions, fair prices, and fast, friendly service. Call ahead and it's ready when you walk in.</p>
+   <div class="status"><span class="dot" id="openDot">Open now</span><span>Mon–Fri 7AM–5PM · Sat 7AM–4PM · Sun closed</span></div>
+   <div class="ctas">
+    <button class="btn go" data-open-bag data-cta="hero-order"><svg class="ico"><use href="#i-bag"/></svg><span data-i="order">Order Pickup</span></button>
+    <a class="btn ghost" href="#" data-dir data-cta="hero-directions"><svg class="ico"><use href="#i-pin"/></svg><span data-i="dir">Get Directions</span></a>
+   </div>
+   <p class="callline"><span data-i="orCall">Or call ahead:</span> <a href="tel:+17033279491" data-cta="hero-call">(703) 327-9491</a></p>
+   <div class="trust"><span><svg class="ico"><use href="#i-check"/></svg><span data-i="t1">Cooked to order</span></span><span><svg class="ico"><use href="#i-check"/></svg><span data-i="t2">Generous portions</span></span><span><svg class="ico"><use href="#i-check"/></svg><span data-i="t3">Women-owned &amp; family-run</span></span><span><svg class="ico"><use href="#i-check"/></svg><span data-i="t4">Catering available</span></span></div>
+  </div>
+  <svg class="platter" viewBox="0 0 520 440" role="img" aria-label="Illustration of a breakfast burrito, pupusas, tacos and coffee">
+   <defs><radialGradient id="sun" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#E2603F"/><stop offset="1" stop-color="#9E3520"/></radialGradient>
+   <linearGradient id="tort" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9A8"/><stop offset="1" stop-color="#D9A865"/></linearGradient>
+   <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5A3B"/><stop offset="1" stop-color="#5E3B24"/></linearGradient></defs>
+   <circle cx="270" cy="210" r="200" fill="url(#sun)"/>
+   <ellipse cx="260" cy="392" rx="230" ry="26" fill="#000" opacity=".3"/>
+   <rect x="40" y="250" width="440" height="130" rx="40" fill="url(#board)"/><rect x="40" y="250" width="440" height="10" rx="5" fill="#A87150"/>
+   <g transform="rotate(-14 230 250)"><rect x="110" y="200" width="250" height="92" rx="46" fill="url(#tort)"/>
+    <g stroke="#9C6A35" stroke-width="7" stroke-linecap="round" opacity=".75"><path d="M160 214l-14 64M205 210l-14 74M250 210l-14 74M295 212l-14 72"/></g>
+    <ellipse cx="350" cy="246" rx="22" ry="44" fill="#F7E4BE"/><circle cx="346" cy="234" r="9" fill="#FFD25E"/><circle cx="356" cy="254" r="8" fill="#8B3A1E"/><circle cx="342" cy="262" r="7" fill="#C84B31"/><circle cx="356" cy="228" r="5" fill="#2D6A4F"/></g>
+   <g><circle cx="112" cy="300" r="52" fill="#E9C88C"/><circle cx="112" cy="300" r="52" fill="none" stroke="#C99550" stroke-width="4"/><g fill="#B5782F" opacity=".7"><circle cx="96" cy="288" r="7"/><circle cx="128" cy="310" r="8"/><circle cx="110" cy="322" r="5"/></g></g>
+   <g><circle cx="176" cy="342" r="40" fill="#EDD196"/><g fill="#B5782F" opacity=".7"><circle cx="166" cy="334" r="6"/><circle cx="188" cy="350" r="6"/></g></g>
+   <g><ellipse cx="420" cy="352" rx="44" ry="14" fill="#F4F0EA"/><path d="M376 352a44 30 0 0 0 88 0z" fill="#F4F0EA"/><ellipse cx="420" cy="350" rx="38" ry="10" fill="#C84B31"/><g fill="#2D6A4F"><circle cx="408" cy="348" r="3"/><circle cx="430" cy="352" r="3"/></g></g>
+   <g transform="translate(330 120)"><path d="M0 70a60 60 0 0 1 120 0z" fill="#F3D9A8"/><path d="M14 66c10-28 26-34 46-34s36 6 46 34" fill="#8B3A1E"/><path d="M20 58c12-16 22-18 40-18s28 2 40 18" fill="none" stroke="#7CC9A2" stroke-width="10" stroke-linecap="round"/><g fill="#C84B31"><circle cx="40" cy="48" r="5"/><circle cx="74" cy="46" r="5"/></g></g>
+   <g transform="translate(70 120)"><rect x="0" y="20" width="76" height="86" rx="12" fill="#FAF8F5"/><rect x="0" y="20" width="76" height="20" rx="8" fill="#2D6A4F"/><path d="M76 50h10a16 16 0 0 1 0 32H76" fill="none" stroke="#FAF8F5" stroke-width="8"/><g fill="none" stroke="#FAF8F5" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M22 10c-6-8 6-12 0-20M44 10c-6-8 6-12 0-20"/></g><text x="38" y="80" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="22" fill="#C84B31">E</text></g>
+  </svg>
+ </div>
+</section>
+
+<section class="band" id="favorites">
+ <div class="wrap">
+  <div class="head"><div><h2 data-i="favH">What everyone orders</h2><p data-i="favP">The dishes our reviewers keep coming back for. Tap to add them to your pickup bag.</p></div>
+   <div class="arrows"><button aria-label="Previous" data-rail="-1"><svg class="ico"><use href="#i-l"/></svg></button><button aria-label="Next" data-rail="1"><svg class="ico"><use href="#i-r"/></svg></button></div></div>
+  <div class="rail" id="rail"></div>
+ </div>
+</section>
+
+<section class="band revs" id="reviews">
+ <div class="wrap">
+  <div class="head"><div><h2 data-i="revH">Why Chantilly locals love us</h2></div>
+   <div class="score"><b>4.7</b><div><div class="stars">★★★★★</div><div><span data-i="revN">209 Google reviews</span> · <a href="#" data-cta="google-reviews">Read them on Google</a></div></div></div></div>
+  <div class="stories" id="stories"></div>
+  <div class="quotes" id="quotes"></div>
+  <p class="note">Stories are summarized from public Google and Uber Eats reviews. Only words in quotation marks are the reviewer's own.</p>
+  <div class="ctas" style="margin-top:20px"><button class="btn go" data-open-bag data-cta="reviews-order"><span data-i="fuss">See what the fuss is about — Order Pickup</span></button></div>
+ </div>
+</section>
+
+<section class="band" id="menu">
+ <div class="wrap">
+  <div class="head"><div><h2 data-i="menuH">The menu</h2><p data-i="menuP">American grill &amp; deli on one side, Salvadoran kitchen on the other. Everything made when you order it.</p></div></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <p class="tip" id="tip"></p>
+  <div class="grid" id="grid"></div>
+  <div class="menubar"><span><b data-i="rush">In a rush?</b> <span data-i="callAhead">Call ahead</span> — <a href="tel:+17033279491" data-cta="menu-call">(703) 327-9491</a></span><button class="btn go" data-open-bag data-cta="menu-order"><span data-i="order">Order Pickup</span></button></div>
+ </div>
+</section>
+
+<section class="band cat revs" id="catering">
+ <div class="wrap">
+  <div>
+   <h2 data-i="catH">Feeding the office? We've got it.</h2>
+   <p style="color:var(--mute);margin-top:12px" data-i="catP">Fresh trays for offices, job sites and events across Chantilly, Westfields, Centreville, Herndon and South Riding — the same big portions and fair prices our regulars love.</p>
+   <div class="offers">
+    <div class="offer"><span class="mini"><svg class="ico"><use href="#c-bk"/></svg></span><div><b>Breakfast burrito platters</b><br><small style="color:var(--mute)">Morning meetings, early crews</small></div></div>
+    <div class="offer"><span class="mini"><svg class="ico"><use href="#c-gr"/></svg></span><div><b>Sub &amp; wrap trays</b><br><small style="color:var(--mute)">Lunch for the whole team</small></div></div>
+    <div class="offer"><span class="mini"><svg class="ico"><use href="#c-hs"/></svg></span><div><b>Taco &amp; pupusa spreads</b><br><small style="color:var(--mute)">Parties and celebrations</small></div></div>
+   </div>
+   <p class="quote">Chantilly's "hidden gem" · <span class="stars">★</span> 4.7 on Google</p>
+   <p style="color:var(--mute);font-size:15px"><b style="color:var(--ink)">Market &amp; grab-and-go:</b> 100+ drinks, fresh coffee, snacks and Hispanic pantry items to take on the way out.</p>
+  </div>
+  <form id="catForm" novalidate>
+   <h3 class="full" data-i="quoteH">Get a catering quote</h3>
+   <label>Name<input name="name" autocomplete="name" required></label>
+   <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+   <label>Email<input name="email" type="email" autocomplete="email" required></label>
+   <label>Company (optional)<input name="company" autocomplete="organization"></label>
+   <label>Event date<input name="date" type="date" required></label>
+   <label>Headcount<select name="count" required><option value="">Choose…</option><option>10–20</option><option>20–50</option><option>50–100</option><option>100+</option></select></label>
+   <label class="full">Pickup or delivery<select name="mode"><option>Pickup</option><option>Delivery</option></select></label>
+   <label class="full">Notes<textarea name="notes" placeholder="Menu ideas, dietary needs, timing…"></textarea></label>
+   <p class="err full" id="catErr" role="alert"></p>
+   <button class="btn go full" type="submit" data-cta="catering-submit"><span data-i="quoteBtn">Get My Catering Quote</span></button>
+   <p class="full" style="margin:0;font-size:14px;color:var(--mute)">Prefer to talk? Call <a href="tel:+17033279491">(703) 327-9491</a></p>
+  </form>
+ </div>
+</section>
+
+<section class="band visit" id="visit">
+ <div class="wrap">
+  <div id="mapBox"><a class="map" href="#" data-dir data-cta="map-directions" aria-label="Open directions to Epic Market & Grill">
+   <svg viewBox="0 0 600 380" aria-hidden="true"><rect width="600" height="380" fill="#EDE6DA"/>
+    <g fill="#DCD2C2"><rect x="30" y="30" width="150" height="110" rx="10"/><rect x="420" y="30" width="150" height="120" rx="10"/><rect x="30" y="250" width="180" height="100" rx="10"/><rect x="430" y="240" width="140" height="110" rx="10"/></g>
+    <rect x="250" y="150" width="140" height="80" rx="8" fill="#C9BCA8"/>    <path d="M0 190 C 200 175, 400 205, 600 190" stroke="#fff" stroke-width="30" fill="none"/><text x="120" y="194" font-family="Inter" font-weight="600" font-size="13" fill="#6B625A">Pleasant Valley Rd</text>
+    <path d="M230 0 C 225 120, 240 260, 220 380" stroke="#fff" stroke-width="20" fill="none"/>
+    <g transform="translate(330 110)"><ellipse cx="0" cy="44" rx="14" ry="5" fill="#000" opacity=".2"/><path d="M0 44C-6 30-24 14-24-4a24 24 0 0 1 48 0C24 14 6 30 0 44z" fill="#C84B31"/><circle cy="-4" r="9" fill="#fff"/></g>
+    <rect x="352" y="72" width="200" height="40" rx="20" fill="#1C1917"/><text x="452" y="97" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="15" fill="#fff">Epic Market &amp; Grill</text>
+   </svg>
+  </a><p class="note" id="mapNote">Preview shows a drawn map. On the live site this becomes an interactive Google Map.</p></div>
+  <div>
+   <h2 data-i="visitH">Come hungry</h2>
+   <p style="margin:12px 0 0">25350 Pleasant Valley Rd, STE 100<br>Chantilly, VA 20152<br><a href="tel:+17033279491" style="font-weight:700">(703) 327-9491</a></p>
+   <table id="hours" aria-label="Hours"></table>
+   <div class="chips"><span>Dine-in</span><span>Takeout</span><span>Catering</span><span>Uber Eats</span></div>
+   <div class="ctas"><a class="btn go" href="#" data-dir data-cta="visit-directions"><svg class="ico"><use href="#i-pin"/></svg><span data-i="dir">Get Directions</span></a><a class="btn ghost" href="tel:+17033279491" data-cta="visit-call"><svg class="ico"><use href="#i-phone"/></svg><span data-i="call">Call</span></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band final">
+ <h2 data-i="finalH">Hungry? We'll have it ready when you get here.</h2>
+ <div class="ctas"><button class="btn go" data-open-bag data-cta="final-order"><span data-i="order">Order Pickup</span></button><a class="btn ghost" href="tel:+17033279491" data-cta="final-call">Call (703) 327-9491</a></div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div><h3>Epic Market &amp; Grill</h3><p style="margin:0">Family owned in Chantilly, VA.<br>Breakfast, lunch, catering &amp; market.</p></div>
+  <div><h3>Visit</h3><p style="margin:0">25350 Pleasant Valley Rd STE 100<br>Chantilly, VA 20152<br><a href="tel:+17033279491">(703) 327-9491</a></p></div>
+  <div><h3>Hours</h3><p style="margin:0">Mon–Fri 7AM–5PM<br>Sat 7AM–4PM<br>Sun closed</p></div>
+  <div><h3>Explore</h3><p style="margin:0"><a href="#menu">Menu</a> · <a href="#catering">Catering</a> · <a href="#reviews">Reviews</a></p><p style="margin:8px 0 0;opacity:.7">© Epic Market &amp; Grill</p></div>
+ </div>
+</footer>
+
+<div class="mbar"><a class="btn ghost" href="tel:+17033279491" data-cta="mbar-call"><svg class="ico"><use href="#i-phone"/></svg><span data-i="call">Call</span></a><button class="btn go" data-open-bag data-cta="mbar-order"><span data-i="order">Order Pickup</span></button><a class="btn ghost" href="#" data-dir data-cta="mbar-directions"><svg class="ico"><use href="#i-pin"/></svg><span data-i="dirS">Directions</span></a></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvT"></aside>
+<aside class="drawer" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagT"></aside>
+
+<script>
+{
+const CONFIG={phone:'(703) 327-9491',tel:'tel:+17033279491',ORDER_URL:'',UBER_EATS_URL:'',GOOGLE_REVIEWS_URL:'',
+ directions:'https://www.google.com/maps/dir/?api=1&destination=25350+Pleasant+Valley+Rd+STE+100+Chantilly+VA+20152',
+ hours:{0:null,1:[7,17],2:[7,17],3:[7,17],4:[7,17],5:[7,17],6:[7,16]}};
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const CATS=[['all','All Favorites'],['bk','Morning & Breakfast'],['gr','Burgers, Subs & Grill'],['hs','Tacos, Burritos & Pupusas'],['sl','Fresh Salads & Market']];
+const TIPS={bk:'Build your burrito your way. Pro tip from our regulars: add pupusa salsa.',hs:'Our family’s Salvadoran recipes — pupusas with house salsa, tacos with house salsa.'};
+const M=[
+{id:'burrito',c:'bk',n:'Carne Asada Breakfast Burrito',d:'Eggs, cheese and your choice of meat, grilled to order.',t:['Customer Pick'],fav:'Regulars get it with our pupusa salsa.',m:['Meat',['Carne asada','Chicken','Sausage','Bacon']],x:['Add pupusa salsa','Extra cheese']},
+{id:'pupusa',c:'hs',n:'Pupusas with Salsa de Pupusa',d:'Salvadoran pupusas served with house salsa.',t:['Authentic Salvadoran'],fav:'Handmade, with our house salsa.'},
+{id:'philly',c:'gr',n:'Philly Steak & Cheese Sub',d:'Steak or chicken, grilled with melted cheese.',t:['Most Reviewed'],fav:'The most talked-about dish in our Google reviews.',m:['Protein',['Steak','Chicken']],x:['Extra cheese']},
+{id:'epic',c:'gr',n:'Epic Burger',p:10.95,d:'1/3 lb Angus, fried egg, bacon, provolone, fried mushrooms & onions.',t:['House Favorite'],fav:'1/3 lb Angus with egg, bacon & provolone.'},
+{id:'cat',c:'hs',n:'Carne Asada Tacos',d:'Grilled carne asada with house salsa.',t:['Customer Pick'],fav:'Grilled carne asada, house salsa.'},
+{id:'gsal',c:'sl',n:'Grilled Chicken or Steak Salad',d:'Fresh greens topped with grilled chicken or steak.',t:['Fresh Daily'],fav:'Fresh greens, grilled to order.',m:['Protein',['Chicken','Steak']]},
+{id:'bagel',c:'bk',n:'Sausage, Egg & Cheese Bagel',d:'The breakfast sandwich classic on a toasted bagel.'},
+{id:'ftoast',c:'bk',n:'French Toast',d:'Golden slices with fruit syrup and powdered sugar.'},
+{id:'pancake',c:'bk',n:'Pancakes & Breakfast Scrambles',d:'Fluffy stacks and hearty scrambles, made when you order.'},
+{id:'coffee',c:'bk',n:'Fresh-Brewed Coffee',d:'Hot, fresh and ready for the commute.'},
+{id:'cheese',c:'gr',n:'Cheeseburger',p:8.50,d:'Classic burger with melted cheese.'},
+{id:'ham',c:'gr',n:'Hamburger 1/3 lb',p:7.95,d:'Classic beef patty, your way.'},
+{id:'veg',c:'gr',n:'Chipotle Black Bean Veggie Burger',d:'Black bean patty with a chipotle kick.',t:['Vegetarian']},
+{id:'gcc',c:'gr',n:'Grilled Chicken & Cheese',p:8.95,d:'Grilled chicken with melted cheese.'},
+{id:'blt',c:'gr',n:'BLT',p:7.50,d:'Bacon, lettuce and tomato.'},
+{id:'reuben',c:'gr',n:'Reuben',p:9.50,d:'The deli classic, grilled.'},
+{id:'gyro',c:'gr',n:'Gyro / Souvlaki on Pita',d:'Seasoned and grilled, wrapped in warm pita.'},
+{id:'buff',c:'gr',n:'Buffalo Chicken Ranch Wrap',d:'Crispy buffalo chicken, lettuce, tomato, cheddar, buttermilk ranch.',t:['Spicy']},
+{id:'sw',c:'gr',n:'Southwestern Wrap',d:'Grilled chicken, rice, black beans, pico de gallo, cheddar.'},
+{id:'caesar',c:'gr',n:'Grilled Chicken Caesar Wrap',d:'Grilled chicken and Caesar in a wrap.'},
+{id:'csand',c:'gr',n:'Chicken Salad Sandwich',d:'House chicken salad, deli-style.'},
+{id:'st',c:'hs',n:'Shrimp Tacos',d:'Shrimp tacos with house salsa.',t:['Customer Pick']},
+{id:'sburr',c:'hs',n:'Steak Burrito',d:'Grilled steak, wrapped and loaded.'},
+{id:'sbowl',c:'hs',n:'Steak Bowl',d:'Grilled steak bowl — a big, filling lunch.',t:['Big Portions']},
+{id:'esal',c:'sl',n:'Epic Salad',p:13.95,d:'Our signature salad, made fresh to order.'},
+{id:'chsal',c:'sl',n:'Chicken Salad',d:'House chicken salad.'},
+{id:'fries',c:'sl',n:'Seasoned Fries',d:'Crispy fries with house seasoning.'},
+{id:'potsal',c:'sl',n:'Potato Salad',d:'Classic deli side.'},
+{id:'soup',c:'sl',n:'Chicken & Rice Soup',d:'Warm and comforting.'},
+{id:'mkt',c:'sl',n:'100+ Drinks & Market Items',d:'Sodas, juices, snacks and Hispanic pantry items — grab them at the counter.',nobag:1}];
+const STORIES=[
+{h:'The lunch spot for everyone who works nearby',w:'Nina D. · Google',s:'“Amazing staff and amazing food” — Nina loves having a family-owned business in the area: “it really makes it a great place for lunch! I recommend all the workers who work nearby to come try this place!”',dish:'sbowl',c:'hs'},
+{h:'The breakfast burrito people drive for',w:'Patrick G. · Google · Nov 2026',s:'Came for the carne asada breakfast burrito and found the move: get it with the house pupusa salsa. Also recommends the shrimp and carne asada tacos.',dish:'burrito',c:'bk'},
+{h:'“Absolute hidden gem”',w:'Colby S. · Google · Nov 2026',s:'“Friendly and great portions. Absolute hidden gem.” Colby’s picks: the chicken and the steak.',dish:'philly',c:'gr'}];
+const QUOTES=[
+{w:'Google review highlight',src:'Google',r:0,html:'“I work nearby and the food and service is always great.”'},
+{w:'Google review highlight',src:'Google',r:0,html:'“Great place to grab a bite, breakfast, and lunch are tasty at a good price.”'},
+{w:'Oscar T.',src:'Google',r:0,html:'Thrilled they reopened under a new family — “Definitely more Hispanic items on the menu” and worth the stop if you’re nearby.'},
+{w:'Stephen M.',src:'Google',r:0,html:'A “cozy little nook” — friendly, tons of options, solid food and reasonable prices.'},
+{w:'castillo c.',src:'Google',r:5,html:'“Buen servicio y rica comida lo Recomiendo A+10”<br><small>Great service and tasty food — 10/10 recommend.</small>'},
+{w:'Ana G. M.',src:'Google',r:5,html:'5/5 food · 5/5 service · 5/5 atmosphere on a lunch visit.'},
+{w:'Kareen R.',src:'Uber Eats',r:0,html:'Fresh breakfast and lunch, handmade burgers and fresh salads.'}];
+const ES={nMenu:'Menú',nCat:'Catering y Mercado',nRev:'Reseñas',nVisit:'Horario y Ubicación',order:'Ordenar para Recoger',onG:'en Google · más de 200 reseñas',
+h1:'Desayunos abundantes, clásicos a la parrilla y auténticos platos salvadoreños',lede:'Hecho al momento en Chantilly — porciones generosas, precios justos y servicio rápido y amable. Llame antes y estará listo cuando llegue.',
+dir:'Cómo Llegar',dirS:'Llegar',orCall:'O llame antes:',t1:'Hecho al momento',t2:'Porciones generosas',t3:'Negocio familiar de mujeres',t4:'Servicio de catering',call:'Llamar',
+favH:'Lo que todos piden',favP:'Los platos favoritos de nuestros clientes. Toque para agregarlos a su pedido.',revH:'Por qué Chantilly nos quiere',revN:'209 reseñas en Google',fuss:'Pruébelo usted mismo — Ordenar',
+menuH:'El menú',menuP:'Parrilla y deli americano de un lado, cocina salvadoreña del otro. Todo hecho al momento.',rush:'¿Con prisa?',callAhead:'Llame antes',
+catH:'¿Comida para la oficina? Nosotros nos encargamos.',catP:'Bandejas frescas para oficinas, obras y eventos en Chantilly, Westfields, Centreville, Herndon y South Riding.',quoteH:'Pida una cotización de catering',quoteBtn:'Pedir Catering',
+visitH:'Venga con hambre',finalH:'¿Hambre? Lo tendremos listo cuando llegue.'};
+const EN={};document.querySelectorAll('[data-i]').forEach(e=>{if(!(e.dataset.i in EN))EN[e.dataset.i]=e.innerHTML});
+let lang='en';
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toFixed(2);
+const icon=(id,cls='ico')=>`<svg class="${cls}"><use href="#${id}"/></svg>`;
+const byId=id=>M.find(i=>i.id===id);
+
+// links from config
+document.querySelectorAll('[data-dir]').forEach(a=>{a.href=CONFIG.directions;a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('[data-cta=google-reviews]').forEach(a=>{a.href=CONFIG.GOOGLE_REVIEWS_URL||'https://www.google.com/maps/search/?api=1&query=Epic+Market+%26+Grill+Chantilly+VA';a.target='_blank';a.rel='noopener'});
+
+// live map: real Google Map when the site is hosted on its own domain; drawn map inside framed previews (which block map embeds)
+CONFIG.MAP_EMBED='https://www.google.com/maps?q=Epic+Market+%26+Grill,+25350+Pleasant+Valley+Rd+STE+100,+Chantilly,+VA+20152&output=embed';
+let topLevel=false;try{topLevel=window.self===window.top}catch(e){topLevel=false}
+if(topLevel&&CONFIG.MAP_EMBED){$('#mapBox').innerHTML=`<iframe class="livemap" src="${CONFIG.MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to Epic Market & Grill" allowfullscreen></iframe><p class="note"><a href="${CONFIG.directions}" target="_blank" rel="noopener">Open in Google Maps for directions</a></p>`}
+
+// open status + hours
+function fmt(h){const hh=Math.floor(h),mm=Math.round((h-hh)*60),ap=hh>=12?'PM':'AM',h12=hh%12||12;return h12+(mm?':'+String(mm).padStart(2,'0'):'')+ap}
+function nextOpen(d){for(let k=1;k<8;k++){const day=(d.getDay()+k)%7;if(CONFIG.hours[day])return{day,k}}}
+function status(){const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60,r=CONFIG.hours[day],el=$('#openDot');
+ if(r&&h>=r[0]&&h<r[1]){el.textContent=(lang==='es'?'Abierto · cierra ':'Open now · closes ')+fmt(r[1]);el.classList.remove('closed');return}
+ el.classList.add('closed');
+ if(r&&h<r[0]){el.textContent=(lang==='es'?'Cerrado · abre hoy ':'Closed · opens today ')+fmt(r[0]);return}
+ const n=nextOpen(d);el.textContent=(lang==='es'?'Cerrado · abre ':'Closed · opens ')+(n.k===1?(lang==='es'?'mañana ':'tomorrow '):DAYS[n.day].slice(0,3)+' ')+fmt(CONFIG.hours[n.day][0])}
+function hoursTable(){const t=new Date().getDay();$('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>{const r=CONFIG.hours[i];return`<tr class="${i===t?'today':''}"><td>${DAYS[i]}${i===t?' (today)':''}</td><td>${r?fmt(r[0])+'–'+fmt(r[1]):'Closed'}</td></tr>`}).join('')}
+
+// cards
+function tile(it,badge){return`<div class="ph">${badge?`<span class="badge">${badge}</span>`:''}${icon('c-'+it.c)}<small>Photo slot · ${it.id}.jpg</small></div>`}
+function priceHtml(it){return it.p?`<span class="price">${money(it.p)}</span>`:`<span class="price na">${it.nobag?'In store':'Price at counter'}</span>`}
+$('#rail').innerHTML=M.filter(i=>i.fav).map(it=>`<article class="card">${tile(it,it.t&&it.t[0])}<div class="body"><h3>${it.n}</h3><p>${it.fav}</p><div class="row">${priceHtml(it)}<button class="btn go add" data-qv="${it.id}" data-cta="fav-${it.id}">Add to bag</button></div></div></article>`).join('');
+document.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>{const r=$('#rail');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:'smooth'})}));
+
+$('#stories').innerHTML=STORIES.map(s=>`<article class="story"><div class="chipline"><span class="mini">${icon('c-'+s.c)}</span><span class="stars">★★★★★</span></div><h3>${s.h}</h3><span class="who">${s.w}</span><p>${s.s}</p><a href="#menu" ${s.dish?`data-jump="${s.dish}"`:''}>Try it →</a></article>`).join('');
+$('#quotes').innerHTML=QUOTES.map(q=>`<div>${q.r?`<span class="stars">${'★'.repeat(q.r)}</span>`:''}<p>${q.html}</p><small>${q.w} · ${q.src}</small></div>`).join('');
+
+// menu
+let cat='all';
+$('#tabs').innerHTML=CATS.map(([k,l])=>`<button role="tab" aria-selected="${k==='all'}" data-cat="${k}">${l}</button>`).join('');
+function renderMenu(){const list=cat==='all'?[...M.filter(i=>i.fav),...M.filter(i=>!i.fav)]:M.filter(i=>i.c===cat);
+ $('#tip').textContent=TIPS[cat]||'';
+ $('#grid').innerHTML=list.map(it=>`<button class="card mcard${it.fav?' photo':''}" data-qv="${it.id}" id="m-${it.id}">${tile(it,'')}<div class="body"><h3>${it.n}</h3>${it.t?`<div class="tags">${it.t.map(t=>`<span class="tag${t==='Spicy'||t==='Customer Pick'?' hot':''}">${t}</span>`).join('')}</div>`:''}<p>${it.d}</p><div class="row">${priceHtml(it)}<span style="font-weight:700;color:var(--chili);font-size:14px">${it.nobag?'':'+ Add'}</span></div></div></button>`).join('')}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));renderMenu()});
+renderMenu();
+
+// drawers
+let lastFocus=null;
+function openD(el){lastFocus=document.activeElement;closeD(true);el.classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>{const f=el.querySelector('button,input,select,textarea');f&&f.focus()},50)}
+function closeD(keep){document.querySelectorAll('.drawer.on').forEach(d=>d.classList.remove('on'));$('#scrim').classList.remove('on');if(!keep&&lastFocus)lastFocus.focus()}
+$('#scrim').addEventListener('click',()=>closeD());
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();if(e.key==='Tab'){const d=$('.drawer.on');if(!d)return;const f=[...d.querySelectorAll('button,input,select,textarea,a[href]')];if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+
+let qvQty=1;
+function quickView(id){const it=byId(id);qvQty=1;
+ $('#qv').innerHTML=`<div class="dh"><h3 id="qvT">${it.n}</h3><button data-close aria-label="Close">${icon('i-x')}</button></div>
+ <div class="db">${tile(it,it.t&&it.t[0])}<p style="margin:0">${it.d}</p>${priceHtml(it)}
+ ${it.nobag?'<p class="tip">Market items are picked up at the counter — no need to add them here.</p>':`
+ ${it.m?`<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:8px">${it.m[0]}</legend><div class="opts">${it.m[1].map((o,i)=>`<label><input type="radio" name="opt" value="${o}" ${i?'':'checked'}>${o}</label>`).join('')}</div></fieldset>`:''}
+ ${it.x?`<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:8px">Extras</legend><div class="opts">${it.x.map(o=>`<label><input type="checkbox" name="ext" value="${o}">${o}</label>`).join('')}</div></fieldset>`:''}
+ <label>Special instructions<input name="note" placeholder="No onions, extra salsa…"></label>`}</div>
+ ${it.nobag?'':`<div class="df"><div class="qty"><button data-q="-1" aria-label="Less">−</button><b id="qvQ">1</b><button data-q="1" aria-label="More">+</button></div><button class="btn go" data-addbag="${it.id}" data-cta="qv-add">Add to Pickup Bag</button></div>`}`;
+ openD($('#qv'))}
+$('#qv').addEventListener('click',e=>{if(e.target.closest('[data-close]'))return closeD();const q=e.target.closest('[data-q]');if(q){qvQty=Math.max(1,qvQty+ +q.dataset.q);$('#qvQ').textContent=qvQty}
+ const a=e.target.closest('[data-addbag]');if(a){const it=byId(a.dataset.addbag),o=$('#qv input[name=opt]:checked'),ex=[...document.querySelectorAll('#qv input[name=ext]:checked')].map(x=>x.value),note=($('#qv input[name=note]')||{}).value||'';
+  addItem({id:it.id,name:it.n,price:it.p||0,opt:o?o.value:'',ex,note,qty:qvQty});closeD(true);openBag()}});
+
+// bag
+let bag=[],pickup='',stage='bag';
+try{bag=JSON.parse(localStorage.getItem('emg-bag')||'[]')}catch(e){bag=[]}
+function save(){try{localStorage.setItem('emg-bag',JSON.stringify(bag))}catch(e){}const n=bag.reduce((a,b)=>a+b.qty,0);$('#bagCount').textContent=n||''}
+function addItem(x){const k=[x.id,x.opt,x.ex.join(','),x.note].join('|'),f=bag.find(b=>b.k===k);if(f)f.qty+=x.qty;else bag.push({...x,k});save()}
+function slots(){const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60,r=CONFIG.hours[day],out=[];
+ if(r&&h>=r[0]&&h<r[1]-.25){out.push(['ASAP','ASAP (about 15 min)']);for(let t=Math.ceil((h+.5)*4)/4;t<=r[1]-.25;t+=.25)out.push([fmt(t),'Today '+fmt(t)])}
+ else{let nd=r&&h<r[0]?{day,k:0}:nextOpen(d);const rr=CONFIG.hours[nd.day],lbl=nd.k===0?'Today':nd.k===1?'Tomorrow':DAYS[nd.day];for(let t=rr[0]+.25;t<=rr[1]-.25;t+=.25)out.push([lbl+' '+fmt(t),lbl+' '+fmt(t)])}
+ return out}
+function ticket(){const lines=bag.map(b=>`${b.qty} × ${b.name}${b.opt?' ('+b.opt+')':''}${b.ex.length?' + '+b.ex.join(', '):''}${b.note?'\n    Note: '+b.note:''}`);return`PICKUP ORDER — Epic Market & Grill\nPickup: ${pickup||'ASAP'}\n\n${lines.join('\n')}\n\nEstimated subtotal: ${money(sub())}${unpriced()?' + items priced at counter':''}`}
+const sub=()=>bag.reduce((a,b)=>a+b.price*b.qty,0),unpriced=()=>bag.some(b=>!b.price);
+function renderBag(){const el=$('#bag');
+ if(stage==='call'){const call=!CONFIG.ORDER_URL;el.innerHTML=`<div class="dh"><h3 id="bagT">Place your order</h3><button data-close aria-label="Close">${icon('i-x')}</button></div>
+  <div class="db"><p style="margin:0">Your order is <b>not placed yet</b>. Call the counter and read them this ticket — they'll have it ready for pickup.</p>
+  <div class="ticket" id="tk"></div><button class="btn ghost" data-copy style="color:var(--ink)">Copy order</button><span id="copied" class="note" role="status"></span>
+  <p class="note">Demo note: once online ordering is connected, this button sends the order straight to the kitchen.</p></div>
+  <div class="df"><a class="btn go" href="${CONFIG.tel}" data-cta="bag-call">${icon('i-phone')}Call ${CONFIG.phone}</a><button class="btn ghost" data-back style="color:var(--ink)">Back to bag</button></div>`;$('#tk').textContent=ticket();return}
+ if(!bag.length){el.innerHTML=`<div class="dh"><h3 id="bagT">Your pickup bag</h3><button data-close aria-label="Close">${icon('i-x')}</button></div><div class="db"><p class="empty">Your bag is empty.<br>Start with a house favorite.</p>${M.filter(i=>i.fav).slice(0,3).map(i=>`<button class="btn ghost" style="color:var(--ink)" data-qv="${i.id}">${i.n}</button>`).join('')}</div>`;return}
+ const s=slots();if(!s.find(x=>x[0]===pickup))pickup=s[0]?s[0][0]:'';
+ el.innerHTML=`<div class="dh"><h3 id="bagT">Your pickup bag</h3><button data-close aria-label="Close">${icon('i-x')}</button></div>
+ <div class="db"><div>${bag.map((b,i)=>`<div class="line"><b>${b.name}</b><span class="price${b.price?'':' na'}">${b.price?money(b.price*b.qty):'At counter'}</span>${b.opt||b.ex.length||b.note?`<small>${[b.opt,...b.ex,b.note&&'“'+b.note+'”'].filter(Boolean).join(' · ')}</small>`:''}<div class="qty"><button data-bq="${i}" data-d="-1" aria-label="Less">−</button><b>${b.qty}</b><button data-bq="${i}" data-d="1" aria-label="More">+</button></div></div>`).join('')}</div>
+ <label>Pickup time<select id="pt">${s.map(x=>`<option value="${x[0]}" ${x[0]===pickup?'selected':''}>${x[1]}</option>`).join('')}</select></label></div>
+ <div class="df"><div class="tot"><span>Estimated subtotal</span><span>${money(sub())}</span></div>${unpriced()?'<small class="note" style="margin:0">Some items are priced at the counter.</small>':''}<small class="note" style="margin:0">Tax not included.</small>
+ <button class="btn go" data-checkout data-cta="bag-checkout">${CONFIG.ORDER_URL?'Place Order':'Continue to place order'}</button></div>`}
+function openBag(){stage='bag';renderBag();openD($('#bag'))}
+$('#bag').addEventListener('change',e=>{if(e.target.id==='pt')pickup=e.target.value});
+$('#bag').addEventListener('click',e=>{if(e.target.closest('[data-close]'))return closeD();
+ const q=e.target.closest('[data-bq]');if(q){const b=bag[+q.dataset.bq];b.qty+= +q.dataset.d;if(b.qty<1)bag.splice(+q.dataset.bq,1);save();renderBag();return}
+ if(e.target.closest('[data-checkout]')){if(CONFIG.ORDER_URL){window.location.href=CONFIG.ORDER_URL;return}stage='call';renderBag();return}
+ if(e.target.closest('[data-back]')){stage='bag';renderBag();return}
+ if(e.target.closest('[data-copy]')){const t=ticket();try{navigator.clipboard.writeText(t).then(()=>$('#copied').textContent='Copied.',()=>$('#copied').textContent='Copy blocked here — select the ticket text instead.')}catch(err){$('#copied').textContent='Copy blocked here — select the ticket text instead.'}}});
+
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open-bag]');if(o){e.preventDefault();openBag();return}
+ const v=e.target.closest('[data-qv]');if(v&&!v.closest('.drawer.on #qv')){quickView(v.dataset.qv);return}
+ const j=e.target.closest('[data-jump]');if(j){e.preventDefault();cat='all';document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.cat==='all'));renderMenu();const t=$('#m-'+j.dataset.jump);t&&t.scrollIntoView({behavior:'smooth',block:'center'})}});
+
+// catering form
+$('#catForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,miss=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
+ f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+ if(miss.length){miss.forEach(x=>x.setAttribute('aria-invalid','true'));$('#catErr').textContent='Please fill in: '+miss.map(x=>x.closest('label').firstChild.textContent.trim()).join(', ')+'.';miss[0].focus();return}
+ $('#catErr').textContent='';const ok=document.createElement('div');ok.className='ok';ok.setAttribute('role','status');
+ ok.innerHTML='<b>Thanks!</b> In this demo the request isn’t sent anywhere yet. Once the form is connected it goes straight to the restaurant. For now, call <a href="tel:+17033279491">(703) 327-9491</a> to book.';
+ const old=f.querySelector('.ok');old&&old.remove();f.appendChild(ok)});
+
+// language
+function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i,v=l==='es'?ES[k]:EN[k];if(v!=null)e.innerHTML=v});status()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+status();hoursTable();save();setInterval(status,60000);
+}
+</script>
+</body>
+</html>
