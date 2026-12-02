@@ -6,7 +6,7 @@
 <title>Epic Market & Grill</title>
 <meta name="description" content="Family-owned grill & market in Chantilly, VA. Made-to-order breakfast burritos, burgers, Philly steaks, tacos & pupusas. 4.7★ on Google.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Epic Market & Grill","telephone":"+1-703-327-9491","address":{"@type":"PostalAddress","streetAddress":"25350 Pleasant Valley Rd STE 100","addressLocality":"Chantilly","addressRegion":"VA","postalCode":"20152","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.9154529,"longitude":-77.4724245},"servesCuisine":["American","Salvadoran","Mexican"],"priceRange":"$$","acceptsReservations":false,"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"07:00","closes":"16:00"}]}</script>
 <style>
 /* VOICE: warm neighborhood grill — fast, friendly, generous, no fuss
@@ -19,7 +19,7 @@
 --mute:light-dark(#6B625A,#B5AA9F);--chili:light-dark(#C84B31,#E2603F);--herb:light-dark(#2D6A4F,#63B18B);--amber:#E0A23B;--soft:light-dark(#F3ECE2,#1E1915);--dark:#1C1917}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px);font-weight:900}h3{font-size:19px;font-weight:800}
@@ -31,18 +31,22 @@ a{color:inherit}button,input,select,textarea{font:inherit}
 .ghost{background:transparent;border-color:currentColor}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-/* header */
-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 19px/1 Archivo,sans-serif}
-.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--chili);color:#fff;font-size:20px}
-.links{display:flex;gap:20px;margin-left:auto}.links a{text-decoration:none;font-weight:600;font-size:15px}.links a:hover{color:var(--chili)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:none;color:var(--ink);padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+/* header (Bolt layout) */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;max-width:1152px;margin:0 auto}
+.logo{font:700 20px/1.2 "Bricolage Grotesque",Archivo,sans-serif;letter-spacing:-.5px;text-decoration:none;white-space:nowrap}.logo span{color:var(--chili)}
+.links{display:flex;align-items:center;gap:24px}.links a{text-decoration:none;font-size:14px;font-weight:500;color:color-mix(in srgb,var(--ink) 80%,transparent);transition:color .15s}.links a:hover{color:var(--chili)}
+.hright{display:flex;align-items:center;gap:8px}
+.lang{display:flex;align-items:center;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:999px;padding:2px}
+.lang button{border:0;background:none;color:color-mix(in srgb,var(--ink) 60%,transparent);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;text-transform:uppercase}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.bagbtn{position:relative}.bagbtn i{position:absolute;top:-6px;right:-6px;background:var(--amber);color:var(--dark);font:800 12px/20px Inter;min-width:20px;height:20px;border-radius:10px;font-style:normal}
-.bagbtn i:empty{display:none}
-@media(max-width:900px){.links,.nav .hideS{display:none}.nav{gap:10px}.lang{margin-left:auto}}
+.circ{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:none;color:var(--ink);cursor:pointer}.circ:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.circ .ico{width:20px;height:20px}
+.circ i{position:absolute;top:-4px;right:-4px;background:var(--chili);color:#fff;font:800 11px/18px Inter;min-width:18px;height:18px;border-radius:9px;font-style:normal;text-align:center;padding:0 4px}.circ i:empty{display:none}
+.hcta{min-height:44px;padding:10px 20px;border-radius:12px;font-size:16px}
+.burger{display:none}
+.mnav{display:none;border-top:1px solid var(--line);padding:8px 16px 14px}.mnav a{display:block;padding:12px 4px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}.mnav a:last-child{border:0}
+header.open .mnav{display:block}
+@media(max-width:768px){.links,.hcta{display:none}.burger{display:inline-grid}.logo{font-size:18px}}
 /* hero */
 .hero{background:var(--dark);color:#FAF8F5;position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
@@ -73,7 +77,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .ph{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(140deg,#F6E3D2,#E9B79E 60%,#C84B31);color:#7A2E1C}
 .ph svg{width:64px;height:64px;stroke-width:1.5}
 .ph small{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:600;color:#5E2516;background:rgba(255,255,255,.7);padding:2px 8px;border-radius:6px}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph.has>svg,.ph.has small{display:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph.has>svg,.ph.has small{display:none}.ph .samp{display:none;position:absolute;right:8px;bottom:8px;z-index:1;font:600 11px/1 Inter;font-style:normal;color:#fff;background:rgba(0,0,0,.45);padding:4px 7px;border-radius:6px}.ph.has .samp{display:block}
 .badge{z-index:1;position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--dark);color:#fff}
 .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .body p{margin:0;color:var(--mute);font-size:15px}
@@ -97,7 +101,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 @media(max-width:880px){.stories{grid-template-columns:1fr}}
 /* menu */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:61px;z-index:5;background:var(--bg)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:69px;z-index:5;background:var(--bg)}
 .tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tip{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:15px}.tip:empty{display:none}
@@ -177,13 +181,18 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr
 <symbol id="c-sl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 12c0-4 2-7 6-8-1 4-3 6-6 8zM12 12c-1-3-3-5-6-5 0 3 2 5 6 5z"/></symbol>
 </svg>
 
-<header>
- <nav class="nav" aria-label="Main">
-  <a class="logo" href="#top"><b>E</b>Epic Market &amp; Grill</a>
-  <div class="links"><a href="#menu" data-i="nMenu">Menu</a><a href="#catering" data-i="nCat">Catering &amp; Market</a><a href="#reviews" data-i="nRev">Reviews</a><a href="#visit" data-i="nVisit">Hours &amp; Location</a></div>
-  <div class="lang" role="group" aria-label="Language"><button aria-pressed="true" data-lang="en">EN</button><button aria-pressed="false" data-lang="es">ES</button></div>
-  <button class="btn go bagbtn" data-open-bag data-cta="nav-order"><svg class="ico"><use href="#i-bag"/></svg><span data-i="order">Order Pickup</span><i id="bagCount"></i></button>
- </nav>
+<header id="hdr">
+ <div class="nav">
+  <a class="logo" href="#top">Epic <span>Market &amp; Grill</span></a>
+  <nav class="links" aria-label="Main"><a href="#menu" data-i="nMenu">Menu</a><a href="#catering" data-i="nCat">Catering &amp; Market</a><a href="#reviews" data-i="nRev">Reviews</a><a href="#visit" data-i="nVisit">Hours &amp; Location</a></nav>
+  <div class="hright">
+   <div class="lang" role="group" aria-label="Language"><button aria-pressed="true" data-lang="en">en</button><button aria-pressed="false" data-lang="es">es</button></div>
+   <button class="circ" data-open-bag aria-label="Pickup bag" data-cta="nav-bag"><svg class="ico"><use href="#i-bag"/></svg><i id="bagCount"></i></button>
+   <button class="btn go hcta" data-open-bag data-cta="nav-order"><span data-i="order">Order Pickup</span></button>
+   <button class="circ burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="Mobile"><a href="#menu" data-i="nMenu">Menu</a><a href="#catering" data-i="nCat">Catering &amp; Market</a><a href="#reviews" data-i="nRev">Reviews</a><a href="#visit" data-i="nVisit">Hours &amp; Location</a></nav>
 </header>
 
 <main id="top">
@@ -326,6 +335,11 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr
 const CONFIG={phone:'(703) 327-9491',tel:'tel:+17033279491',ORDER_URL:'',UBER_EATS_URL:'',GOOGLE_REVIEWS_URL:'',
  directions:'https://www.google.com/maps/dir/?api=1&destination=25350+Pleasant+Valley+Rd+STE+100+Chantilly+VA+20152',
  hours:{0:null,1:[7,17],2:[7,17],3:[7,17],4:[7,17],5:[7,17],6:[7,16]}};
+// Sample photos (free Unsplash images) so the demo isn't blank. Replace by dropping real photos in images/<id>.jpg and deleting the entry here.
+const SAMPLE_PHOTOS={burrito:'1574365361850-8e8aec561723',pupusa:'1644753787071-8933b5daed2d',philly:'1778362561139-84fc85c97fe0',epic:'1553979459-d2229ba7433b',
+ cat:'1599974579688-8dbdd335c77f',gsal:'1623556299550-e806c0c1f1e8',cheese:'1568901346375-23c9450c58cd',ftoast:'1595044643502-616eeebbdff3',pancake:'1528207776546-365bb710ee93',
+ sbowl:'1668665771757-4d42737d295a',coffee:'1506372023823-741c83b836fe',fries:'1518013431117-eb1465fa5752',buff:'1778168199427-4e839943d20f'};
+const photoFor=id=>SAMPLE_PHOTOS[id]?'https://images.unsplash.com/photo-'+SAMPLE_PHOTOS[id]+'?w=800&h=600&fit=crop&auto=format&q=70':'images/'+id+'.jpg';
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const CATS=[['all','All Favorites'],['bk','Morning & Breakfast'],['gr','Burgers, Subs & Grill'],['hs','Tacos, Burritos & Pupusas'],['sl','Fresh Salads & Market']];
 const TIPS={bk:'Build your burrito your way. Pro tip from our regulars: add pupusa salsa.',hs:'Our family’s Salvadoran recipes — pupusas with house salsa, tacos with house salsa.'};
@@ -408,7 +422,7 @@ function hoursTable(){const t=new Date().getDay();$('#hours').innerHTML=[1,2,3,4
 // photos: load images/<id>.jpg when present, keep the branded tile when not
 function wireImgs(root){root.querySelectorAll('img[data-src]').forEach(im=>{im.addEventListener('load',()=>{im.hidden=false;im.parentNode.classList.add('has');const c=im.closest('.mcard');c&&c.classList.add('photo')});im.addEventListener('error',()=>im.remove());im.loading='lazy';im.src=im.dataset.src;im.removeAttribute('data-src')})}
 // cards
-function tile(it,badge){return`<div class="ph"><img data-src="images/${it.id}.jpg" alt="${it.n} at Epic Market &amp; Grill" hidden>${badge?`<span class="badge">${badge}</span>`:''}${icon('c-'+it.c)}<small>Photo slot · ${it.id}.jpg</small></div>`}
+function tile(it,badge){return`<div class="ph"><img data-src="${photoFor(it.id)}" alt="${it.n}" hidden>${SAMPLE_PHOTOS[it.id]?'<em class="samp">Sample photo</em>':''}${badge?`<span class="badge">${badge}</span>`:''}${icon('c-'+it.c)}<small>Photo slot · ${it.id}.jpg</small></div>`}
 function priceHtml(it){return it.p?`<span class="price">${money(it.p)}</span>`:`<span class="price na">${it.nobag?'In store':'Price at counter'}</span>`}
 $('#rail').innerHTML=M.filter(i=>i.fav).map(it=>`<article class="card">${tile(it,it.t&&it.t[0])}<div class="body"><h3>${it.n}</h3><p>${it.fav}</p><div class="row">${priceHtml(it)}<button class="btn go add" data-qv="${it.id}" data-cta="fav-${it.id}">Add to bag</button></div></div></article>`).join('');wireImgs($('#rail'));
 document.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>{const r=$('#rail');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:'smooth'})}));
@@ -490,6 +504,9 @@ $('#catForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,
  ok.innerHTML='<b>Thanks!</b> In this demo the request isn’t sent anywhere yet. Once the form is connected it goes straight to the restaurant. For now, call <a href="tel:+17033279491">(703) 327-9491</a> to book.';
  const old=f.querySelector('.ok');old&&old.remove();f.appendChild(ok)});
 
+// mobile menu
+$('#burger').addEventListener('click',()=>{const h=$('#hdr'),o=!h.classList.contains('open');h.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o)});
+$('#mnav').addEventListener('click',e=>{if(e.target.closest('a')){$('#hdr').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
 // language
 function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
  document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i,v=l==='es'?ES[k]:EN[k];if(v!=null)e.innerHTML=v});status()}
