@@ -360,6 +360,12 @@ const SAMPLE_PHOTOS={burrito:'1574365361850-8e8aec561723',pupusa:'1644753787071-
  cat:'1599974579688-8dbdd335c77f',gsal:'1623556299550-e806c0c1f1e8',cheese:'1568901346375-23c9450c58cd',ftoast:'1595044643502-616eeebbdff3',pancake:'1528207776546-365bb710ee93',
  sbowl:'1668665771757-4d42737d295a',coffee:'1506372023823-741c83b836fe',fries:'1518013431117-eb1465fa5752',buff:'1778168199427-4e839943d20f',
  bagel:'1704448357292-d14f1c33a99a',ham:'1586190848861-99aa4a171e90',gcc:'1716834092510-3be5db563920',blt:'1619096252214-ef06c45683e3',reuben:'1614746526977-fac370353ae8',gyro:'1734974121561-11aee7d3cebd',sw:'1666819615040-eff5e52c778a',caesar:'1626700051175-6818013e1d4f',csand:'1558985250-27a406d64cb3',st:'1660180750968-4fbc84789a96',sburr:'1711488735428-27c6757beb5c',esal:'1667657682263-86e924b34fd9',chsal:'1757625768432-101f24b1a9ed',potsal:'1760445530539-0cf729cc9dd1',soup:'1687419950105-b1cdeb6c66bc'};
+// Sample prices for the demo (realistic for Northern VA delis). Real prices on items (p:) always win; delete this map once the owner's menu prices are in.
+const SAMPLE_PRICES={burrito:10.95,pupusa:3.75,philly:11.95,cat:12.95,gsal:13.95,bagel:7.95,ftoast:8.95,pancake:9.95,coffee:2.75,gyro:10.95,buff:10.95,sw:10.95,caesar:10.50,
+ csand:9.50,st:13.95,sburr:12.95,sbowl:13.50,chsal:9.95,fries:4.25,potsal:3.95,soup:5.95};
+// Sales tax on prepared food. 25350 Pleasant Valley Rd (20152) is Loudoun County: 4.3% state + 1% local + 0.7% NoVA regional = 6%, no county meals tax.
+// If the address were on the Fairfax County side, use 0.10 (6% + 4% meals tax).
+const TAX_RATE=0.06,TAX_LABEL='VA sales tax (6%)';
 const photoFor=id=>SAMPLE_PHOTOS[id]?'https://images.unsplash.com/photo-'+SAMPLE_PHOTOS[id]+'?w=800&h=600&fit=crop&auto=format&q=70':'images/'+id+'.jpg';
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const CATS=[['all','All Favorites'],['bk','Morning & Breakfast'],['gr','Burgers, Subs & Grill'],['hs','Tacos, Burritos & Pupusas'],['sl','Fresh Salads & Market']];
@@ -393,6 +399,7 @@ const M=[
 {id:'fries',c:'sl',n:'Seasoned Fries',d:'Crispy fries with house seasoning.'},
 {id:'potsal',c:'sl',n:'Potato Salad',d:'Classic deli side.'},
 {id:'soup',c:'sl',n:'Chicken & Rice Soup',d:'Warm and comforting.'},];
+M.forEach(i=>{if(!i.p&&SAMPLE_PRICES[i.id])i.p=SAMPLE_PRICES[i.id]});
 const STORIES=[
 {h:'The lunch spot for everyone who works nearby',w:'Nina D. · Google',s:'“Amazing staff and amazing food” — Nina loves having a family-owned business in the area: “it really makes it a great place for lunch! I recommend all the workers who work nearby to come try this place!”',dish:'sbowl',c:'hs'},
 {h:'The breakfast burrito people drive for',w:'Patrick G. · Google · Nov 2026',s:'Came for the carne asada breakfast burrito and found the move: get it with the house pupusa salsa. Also recommends the shrimp and carne asada tacos.',dish:'burrito',c:'bk'},
@@ -482,6 +489,7 @@ $('#qv').addEventListener('click',e=>{if(e.target.closest('[data-close]'))return
 // bag
 let bag=[],pickup='',stage='bag';
 try{bag=JSON.parse(localStorage.getItem('emg-bag')||'[]')}catch(e){bag=[]}
+bag=bag.filter(b=>byId(b.id)).map(b=>({...b,price:byId(b.id).p||0}));
 function save(){try{localStorage.setItem('emg-bag',JSON.stringify(bag))}catch(e){}const n=bag.reduce((a,b)=>a+b.qty,0);$('#bagCount').textContent=n||''}
 function addItem(x){const k=[x.id,x.opt,x.ex.join(','),x.note].join('|'),f=bag.find(b=>b.k===k);if(f)f.qty+=x.qty;else bag.push({...x,k});save()}
 function slots(){const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60,r=CONFIG.hours[day],out=[];
@@ -489,12 +497,12 @@ function slots(){const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()
  else{let nd=r&&h<r[0]?{day,k:0}:nextOpen(d);const rr=CONFIG.hours[nd.day],lbl=nd.k===0?'Today':nd.k===1?'Tomorrow':DAYS[nd.day];for(let t=rr[0]+.25;t<=rr[1]-.25;t+=.25)out.push([lbl+' '+fmt(t),lbl+' '+fmt(t)])}
  return out}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sub=()=>bag.reduce((a,b)=>a+b.price*b.qty,0),unpriced=()=>bag.some(b=>!b.price),count=()=>bag.reduce((a,b)=>a+b.qty,0);
+const sub=()=>bag.reduce((a,b)=>a+b.price*b.qty,0),tax=()=>Math.round(sub()*TAX_RATE*100)/100,total=()=>Math.round((sub()+tax())*100)/100,unpriced=()=>bag.some(b=>!b.price),count=()=>bag.reduce((a,b)=>a+b.qty,0);
 let cust={name:'',phone:''},orderNo='';
 const head=(t,back)=>`<div class="dh">${back?`<button data-back aria-label="Back to bag">${icon('i-l')}</button>`:''}<h3 id="bagT" style="flex:1;${back?'margin-left:12px':''}">${t}</h3><button data-close aria-label="Close">${icon('i-x')}</button></div>`;
 const mods=b=>[b.opt,...b.ex,b.note&&'“'+esc(b.note)+'”'].filter(Boolean).join(' · ');
 const lineItems=()=>bag.map(b=>`<div class="li"><img src="${photoFor(b.id)}" alt="" onerror="this.style.visibility='hidden'"><div><div class="nm">${b.name}</div>${mods(b)?`<div class="mods">${mods(b)}</div>`:''}<div class="qx">Qty ${b.qty}${b.price?' × '+money(b.price):''}</div></div><div class="amt">${b.price?money(b.price*b.qty):'<span class="price na">At counter</span>'}</div></div>`).join('');
-const summary=()=>`<div class="sumrow"><span>Subtotal</span><span>${money(sub())}</span></div><div class="sumrow"><span>Taxes</span><span style="color:var(--mute)">Calculated at pickup</span></div><div class="sumrow total"><span>Estimated total</span><span>${money(sub())}</span></div>${unpriced()?'<p class="note" style="margin:6px 0 0">Plus items priced at the counter.</p>':''}`;
+const summary=()=>`<div class="sumrow"><span>Subtotal</span><span>${money(sub())}</span></div><div class="sumrow"><span>${TAX_LABEL}</span><span>${money(tax())}</span></div><div class="sumrow total"><span>Total</span><span>${money(total())}</span></div>${unpriced()?'<p class="note" style="margin:6px 0 0">Plus items priced at the counter.</p>':''}`;
 function renderBag(){const el=$('#bag');
  if(stage==='done'){el.innerHTML=head('Order submitted')+`<div class="db"><div class="done"><span class="ok-ic">${icon('i-check')}</span><h3 style="font-size:24px">Thanks, ${esc(cust.name.split(' ')[0])}!</h3><p style="margin:0;color:var(--mute)">Order <span class="ordno">#${orderNo}</span></p><p style="margin:0">Pickup <b>${pickup}</b> at 25350 Pleasant Valley Rd, Ste 100</p></div>
   <div class="ck-sec"><p class="ck-h">${count()} item${count()>1?'s':''}</p>${lineItems()}<div style="margin-top:8px">${summary()}</div></div>
@@ -507,13 +515,13 @@ function renderBag(){const el=$('#bag');
   <div class="ck-sec"><div style="display:flex;justify-content:space-between;align-items:center"><p class="ck-h" style="margin:0">Your order · ${count()} item${count()>1?'s':''}</p><button class="linkbtn" data-back>Edit</button></div>${lineItems()}</div>
   <div class="ck-sec">${summary()}</div>
   <div class="ck-sec"><p class="ck-h">Your details</p><div class="f2"><label>Name<input id="cName" autocomplete="name" value="${esc(cust.name)}"></label><label>Mobile<input id="cPhone" type="tel" autocomplete="tel" value="${esc(cust.phone)}" placeholder="(703) 555-0123"></label></div><p class="err" id="ckErr" role="alert" style="margin:8px 0 0"></p><p class="note" style="margin:6px 0 0">We'll text you when it's ready.</p></div></div>
-  <div class="df"><button class="btn go" data-submit data-cta="bag-submit">Submit order · ${money(sub())}</button><a class="callalt" href="${CONFIG.tel}" data-cta="checkout-call">${icon('i-phone')}Prefer to call? ${CONFIG.phone}</a></div>`;return}
+  <div class="df"><button class="btn go" data-submit data-cta="bag-submit">Submit order · ${money(total())}</button><a class="callalt" href="${CONFIG.tel}" data-cta="checkout-call">${icon('i-phone')}Prefer to call? ${CONFIG.phone}</a></div>`;return}
  if(!bag.length){el.innerHTML=`<div class="dh"><h3 id="bagT">Your pickup bag</h3><button data-close aria-label="Close">${icon('i-x')}</button></div><div class="db"><p class="empty">Your bag is empty.<br>Start with a house favorite.</p>${M.filter(i=>i.fav).slice(0,3).map(i=>`<button class="btn ghost" style="color:var(--ink)" data-qv="${i.id}">${i.n}</button>`).join('')}</div>`;return}
  const s=slots();if(!s.find(x=>x[0]===pickup))pickup=s[0]?s[0][0]:'';
  el.innerHTML=`<div class="dh"><h3 id="bagT">Your pickup bag</h3><button data-close aria-label="Close">${icon('i-x')}</button></div>
  <div class="db"><div>${bag.map((b,i)=>`<div class="line"><b>${b.name}</b><span class="price${b.price?'':' na'}">${b.price?money(b.price*b.qty):'At counter'}</span>${mods(b)?`<small>${mods(b)}</small>`:''}<div class="qty"><button data-bq="${i}" data-d="-1" aria-label="Less">−</button><b>${b.qty}</b><button data-bq="${i}" data-d="1" aria-label="More">+</button></div></div>`).join('')}</div>
  <label>Pickup time<select id="pt">${s.map(x=>`<option value="${x[0]}" ${x[0]===pickup?'selected':''}>${x[1]}</option>`).join('')}</select></label></div>
- <div class="df"><div class="tot"><span>Estimated subtotal</span><span>${money(sub())}</span></div>${unpriced()?'<small class="note" style="margin:0">Some items are priced at the counter.</small>':''}<small class="note" style="margin:0">Tax calculated at pickup.</small>
+ <div class="df"><div class="sumrow"><span>Subtotal</span><span>${money(sub())}</span></div><div class="sumrow"><span>${TAX_LABEL}</span><span>${money(tax())}</span></div><div class="tot"><span>Total</span><span>${money(total())}</span></div>${unpriced()?'<small class="note" style="margin:0">Some items are priced at the counter.</small>':''}
  <button class="btn go" data-checkout data-cta="bag-checkout">${CONFIG.ORDER_URL?'Place Order':'Checkout'}</button></div>`}
 function openBag(){stage='bag';renderBag();openD($('#bag'))}
 $('#bag').addEventListener('change',e=>{if(e.target.id==='pt')pickup=e.target.value});
