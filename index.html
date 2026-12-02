@@ -47,6 +47,15 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 9
 .mnav{display:none;border-top:1px solid var(--line);padding:8px 16px 14px}.mnav a{display:block;padding:12px 4px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}.mnav a:last-child{border:0}
 header.open .mnav{display:block}
 @media(max-width:768px){.links,.hcta{display:none}.burger{display:inline-grid}.logo{font-size:18px}}
+/* announcement, utility bar, marquee (ideas from competitor benchmark) */
+.announce{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--chili);color:#fff;font-size:14px;font-weight:600;padding:8px 44px;position:relative;text-align:center}
+.announce a{color:#fff}.announce button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-size:18px;line-height:1}
+.util{background:var(--dark);color:#D8CFC5;font-size:13px}.util .in{max-width:1152px;margin:0 auto;padding:7px 16px;display:flex;justify-content:space-between;gap:16px}.util a{color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:768px){.util{display:none}}
+.marquee{background:var(--chili);color:#FAF8F5;overflow:hidden;white-space:nowrap;padding:14px 0;font:800 clamp(15px,1.6vw,19px)/1 Archivo,sans-serif;letter-spacing:.02em}
+.marquee .track{display:inline-flex;gap:28px;animation:mq 38s linear infinite;padding-left:28px}.marquee span{display:inline-flex;gap:28px;align-items:center}.marquee span:after{content:"✦";color:#F4C9B9;font-size:.8em}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
 /* hero */
 .hero{background:var(--dark);color:#FAF8F5;position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
@@ -64,13 +73,13 @@ header.open .mnav{display:block}
 .callline{margin-top:14px;font-size:15px;color:#D8CFC5}.callline a{color:#fff;font-weight:700}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#D8CFC5}
 .trust span{display:flex;align-items:center;gap:6px}.trust .ico{color:#7CC9A2}
-.hero{background:#1C1917 linear-gradient(90deg,rgba(28,25,23,.95) 0%,rgba(28,25,23,.85) 45%,rgba(28,25,23,.5) 100%),url("https://images.unsplash.com/photo-1690384451505-2aef8ae1b0ef?w=1800&q=65&auto=format&fit=crop") center/cover}
+.hero{background:linear-gradient(90deg,rgba(28,25,23,.94) 0%,rgba(28,25,23,.78) 42%,rgba(28,25,23,.35) 100%),url("https://images.unsplash.com/photo-1690384451505-2aef8ae1b0ef?w=1800&q=65&auto=format&fit=crop") center 30%/cover #1C1917}
 .hpic{position:relative;margin:0 0 28px 28px}
 .hpic .main{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);background:#3a2e27}
 .hpic .inset{position:absolute;left:-28px;bottom:-28px;width:38%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid #FAF8F5;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);background:#3a2e27}
 .hchip{position:absolute;top:16px;right:16px;background:#FAF8F5;color:#1C1917;font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
 .hpic figcaption{position:absolute;right:12px;bottom:10px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:6px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hpic{max-width:400px;margin:8px auto 28px;width:calc(100% - 28px);left:14px}.hero{background-image:linear-gradient(rgba(28,25,23,.88),rgba(28,25,23,.88)),url("https://images.unsplash.com/photo-1690384451505-2aef8ae1b0ef?w=1000&q=60&auto=format&fit=crop")}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hpic{max-width:400px;margin:8px auto 28px;width:calc(100% - 28px);left:14px}.hero{background-image:linear-gradient(rgba(28,25,23,.82),rgba(28,25,23,.82)),url("https://images.unsplash.com/photo-1690384451505-2aef8ae1b0ef?w=1000&q=60&auto=format&fit=crop")}}
 /* favorites rail */
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .head p{margin:8px 0 0;color:var(--mute);max-width:40em}
@@ -186,6 +195,8 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr
 <symbol id="c-sl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 12c0-4 2-7 6-8-1 4-3 6-6 8zM12 12c-1-3-3-5-6-5 0 3 2 5 6 5z"/></symbol>
 </svg>
 
+<div class="announce" id="announce" hidden><span><b>Holiday party coming up?</b> Catering trays for 10 to 100+ people.</span><a href="#catering" data-cta="announce-catering">Get a quote →</a><button aria-label="Dismiss announcement" id="annX">×</button></div>
+<div class="util"><div class="in"><span>Mon–Fri 7AM–5PM · Sat 7AM–4PM · 25350 Pleasant Valley Rd, Chantilly, VA</span><span><a href="tel:+17033279491">(703) 327-9491</a> · <a href="#catering">Catering</a></span></div></div>
 <header id="hdr">
  <div class="nav">
   <a class="logo" href="#top">Epic <span>Market &amp; Grill</span></a>
@@ -224,6 +235,7 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr
  </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="track"><span>Pupusas</span><span>Breakfast Burritos</span><span>Carne Asada</span><span>Philly Cheesesteak</span><span>Tacos</span><span>Epic Burger</span><span>Steak Bowls</span><span>Fresh Coffee</span><span>Grab-and-Go Market</span><span>Pupusas</span><span>Breakfast Burritos</span><span>Carne Asada</span><span>Philly Cheesesteak</span><span>Tacos</span><span>Epic Burger</span><span>Steak Bowls</span><span>Fresh Coffee</span><span>Grab-and-Go Market</span></div></div>
 <section class="band" id="favorites">
  <div class="wrap">
   <div class="head"><div><h2 data-i="favH">What everyone orders</h2><p data-i="favP">The dishes our reviewers keep coming back for. Tap to add them to your pickup bag.</p></div>
@@ -245,7 +257,7 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr
 
 <section class="band" id="menu">
  <div class="wrap">
-  <div class="head"><div><h2 data-i="menuH">The menu</h2><p data-i="menuP">American grill &amp; deli on one side, Salvadoran kitchen on the other. Everything made when you order it.</p></div></div>
+  <div class="head"><div><h2 data-i="menuH">The menu</h2><p data-i="menuP">American grill &amp; deli on one side, Salvadoran kitchen on the other. Everything made when you order it.</p><p style="font-size:13px;margin-top:6px">Prices may change — call to confirm.</p></div></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <p class="tip" id="tip"></p>
   <div class="grid" id="grid"></div>
@@ -499,6 +511,8 @@ $('#catForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,
  ok.innerHTML='<b>Thanks!</b> In this demo the request isn’t sent anywhere yet. Once the form is connected it goes straight to the restaurant. For now, call <a href="tel:+17033279491">(703) 327-9491</a> to book.';
  const old=f.querySelector('.ok');old&&old.remove();f.appendChild(ok)});
 
+// announcement bar (dismissal remembered per visitor)
+{let off=false;try{off=localStorage.getItem('emg-ann')==='off'}catch(e){}if(!off)$('#announce').hidden=false;$('#annX').addEventListener('click',()=>{$('#announce').hidden=true;try{localStorage.setItem('emg-ann','off')}catch(e){}})}
 // mobile menu
 $('#burger').addEventListener('click',()=>{const h=$('#hdr'),o=!h.classList.contains('open');h.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o)});
 $('#mnav').addEventListener('click',e=>{if(e.target.closest('a')){$('#hdr').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
