@@ -345,7 +345,8 @@ const CONFIG={phone:'(703) 327-9491',tel:'tel:+17033279491',ORDER_URL:'',UBER_EA
 // Sample photos (free Unsplash images) so the demo isn't blank. Replace by dropping real photos in images/<id>.jpg and deleting the entry here.
 const SAMPLE_PHOTOS={burrito:'1574365361850-8e8aec561723',pupusa:'1644753787071-8933b5daed2d',philly:'1778362561139-84fc85c97fe0',epic:'1553979459-d2229ba7433b',
  cat:'1599974579688-8dbdd335c77f',gsal:'1623556299550-e806c0c1f1e8',cheese:'1568901346375-23c9450c58cd',ftoast:'1595044643502-616eeebbdff3',pancake:'1528207776546-365bb710ee93',
- sbowl:'1668665771757-4d42737d295a',coffee:'1506372023823-741c83b836fe',fries:'1518013431117-eb1465fa5752',buff:'1778168199427-4e839943d20f'};
+ sbowl:'1668665771757-4d42737d295a',coffee:'1506372023823-741c83b836fe',fries:'1518013431117-eb1465fa5752',buff:'1778168199427-4e839943d20f',
+ bagel:'1704448357292-d14f1c33a99a',ham:'1586190848861-99aa4a171e90',gcc:'1716834092510-3be5db563920',blt:'1619096252214-ef06c45683e3',reuben:'1614746526977-fac370353ae8',gyro:'1734974121561-11aee7d3cebd',sw:'1666819615040-eff5e52c778a',caesar:'1626700051175-6818013e1d4f',csand:'1558985250-27a406d64cb3',st:'1660180750968-4fbc84789a96',sburr:'1711488735428-27c6757beb5c',esal:'1667657682263-86e924b34fd9',chsal:'1757625768432-101f24b1a9ed',potsal:'1760445530539-0cf729cc9dd1',soup:'1687419950105-b1cdeb6c66bc'};
 const photoFor=id=>SAMPLE_PHOTOS[id]?'https://images.unsplash.com/photo-'+SAMPLE_PHOTOS[id]+'?w=800&h=600&fit=crop&auto=format&q=70':'images/'+id+'.jpg';
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const CATS=[['all','All Favorites'],['bk','Morning & Breakfast'],['gr','Burgers, Subs & Grill'],['hs','Tacos, Burritos & Pupusas'],['sl','Fresh Salads & Market']];
@@ -363,7 +364,6 @@ const M=[
 {id:'coffee',c:'bk',n:'Fresh-Brewed Coffee',d:'Hot, fresh and ready for the commute.'},
 {id:'cheese',c:'gr',n:'Cheeseburger',p:8.50,d:'Classic burger with melted cheese.'},
 {id:'ham',c:'gr',n:'Hamburger 1/3 lb',p:7.95,d:'Classic beef patty, your way.'},
-{id:'veg',c:'gr',n:'Chipotle Black Bean Veggie Burger',d:'Black bean patty with a chipotle kick.',t:['Vegetarian']},
 {id:'gcc',c:'gr',n:'Grilled Chicken & Cheese',p:8.95,d:'Grilled chicken with melted cheese.'},
 {id:'blt',c:'gr',n:'BLT',p:7.50,d:'Bacon, lettuce and tomato.'},
 {id:'reuben',c:'gr',n:'Reuben',p:9.50,d:'The deli classic, grilled.'},
@@ -379,8 +379,7 @@ const M=[
 {id:'chsal',c:'sl',n:'Chicken Salad',d:'House chicken salad.'},
 {id:'fries',c:'sl',n:'Seasoned Fries',d:'Crispy fries with house seasoning.'},
 {id:'potsal',c:'sl',n:'Potato Salad',d:'Classic deli side.'},
-{id:'soup',c:'sl',n:'Chicken & Rice Soup',d:'Warm and comforting.'},
-{id:'mkt',c:'sl',n:'100+ Drinks & Market Items',d:'Sodas, juices, snacks and Hispanic pantry items — grab them at the counter.',nobag:1}];
+{id:'soup',c:'sl',n:'Chicken & Rice Soup',d:'Warm and comforting.'},];
 const STORIES=[
 {h:'The lunch spot for everyone who works nearby',w:'Nina D. · Google',s:'“Amazing staff and amazing food” — Nina loves having a family-owned business in the area: “it really makes it a great place for lunch! I recommend all the workers who work nearby to come try this place!”',dish:'sbowl',c:'hs'},
 {h:'The breakfast burrito people drive for',w:'Patrick G. · Google · Nov 2026',s:'Came for the carne asada breakfast burrito and found the move: get it with the house pupusa salsa. Also recommends the shrimp and carne asada tacos.',dish:'burrito',c:'bk'},
