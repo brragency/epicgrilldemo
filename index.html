@@ -77,7 +77,7 @@ header.open .mnav{display:block}
 .ph{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(140deg,#F6E3D2,#E9B79E 60%,#C84B31);color:#7A2E1C}
 .ph svg{width:64px;height:64px;stroke-width:1.5}
 .ph small{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:600;color:#5E2516;background:rgba(255,255,255,.7);padding:2px 8px;border-radius:6px}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph.has>svg,.ph.has small{display:none}.ph .samp{display:none;position:absolute;right:8px;bottom:8px;z-index:1;font:600 11px/1 Inter;font-style:normal;color:#fff;background:rgba(0,0,0,.45);padding:4px 7px;border-radius:6px}.ph.has .samp{display:block}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.ph.has img{opacity:1}.ph.has>svg,.ph.has small{display:none}.ph .samp{display:none;position:absolute;right:8px;bottom:8px;z-index:1;font:600 11px/1 Inter;font-style:normal;color:#fff;background:rgba(0,0,0,.45);padding:4px 7px;border-radius:6px}.ph.has .samp{display:block}
 .badge{z-index:1;position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--dark);color:#fff}
 .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .body p{margin:0;color:var(--mute);font-size:15px}
@@ -420,9 +420,9 @@ function status(){const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes(
 function hoursTable(){const t=new Date().getDay();$('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>{const r=CONFIG.hours[i];return`<tr class="${i===t?'today':''}"><td>${DAYS[i]}${i===t?' (today)':''}</td><td>${r?fmt(r[0])+'–'+fmt(r[1]):'Closed'}</td></tr>`}).join('')}
 
 // photos: load images/<id>.jpg when present, keep the branded tile when not
-function wireImgs(root){root.querySelectorAll('img[data-src]').forEach(im=>{im.addEventListener('load',()=>{im.hidden=false;im.parentNode.classList.add('has');const c=im.closest('.mcard');c&&c.classList.add('photo')});im.addEventListener('error',()=>im.remove());im.loading='lazy';im.src=im.dataset.src;im.removeAttribute('data-src')})}
+function wireImgs(root){root.querySelectorAll('img[data-src]').forEach(im=>{im.addEventListener('load',()=>{im.parentNode.classList.add('has');const c=im.closest('.mcard');c&&c.classList.add('photo')});im.addEventListener('error',()=>im.remove());im.loading='lazy';im.src=im.dataset.src;im.removeAttribute('data-src')})}
 // cards
-function tile(it,badge){return`<div class="ph"><img data-src="${photoFor(it.id)}" alt="${it.n}" hidden>${SAMPLE_PHOTOS[it.id]?'<em class="samp">Sample photo</em>':''}${badge?`<span class="badge">${badge}</span>`:''}${icon('c-'+it.c)}<small>Photo slot · ${it.id}.jpg</small></div>`}
+function tile(it,badge){return`<div class="ph"><img data-src="${photoFor(it.id)}" alt="${it.n}">${SAMPLE_PHOTOS[it.id]?'<em class="samp">Sample photo</em>':''}${badge?`<span class="badge">${badge}</span>`:''}${icon('c-'+it.c)}<small>Photo slot · ${it.id}.jpg</small></div>`}
 function priceHtml(it){return it.p?`<span class="price">${money(it.p)}</span>`:`<span class="price na">${it.nobag?'In store':'Price at counter'}</span>`}
 $('#rail').innerHTML=M.filter(i=>i.fav).map(it=>`<article class="card">${tile(it,it.t&&it.t[0])}<div class="body"><h3>${it.n}</h3><p>${it.fav}</p><div class="row">${priceHtml(it)}<button class="btn go add" data-qv="${it.id}" data-cta="fav-${it.id}">Add to bag</button></div></div></article>`).join('');wireImgs($('#rail'));
 document.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>{const r=$('#rail');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:'smooth'})}));
