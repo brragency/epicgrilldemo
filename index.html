@@ -171,6 +171,19 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr
 .line .qty{grid-column:1/-1}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
 .empty{text-align:center;color:var(--mute);padding:30px 0}
+.ck-sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.ck-h{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 8px}
+.li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.li:last-child{border-bottom:0}
+.li img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--soft)}
+.li .nm{font-weight:700;font-size:15px;line-height:1.3}.li .mods{font-size:13px;color:var(--mute)}.li .qx{font-size:13px;color:var(--mute)}.li .amt{font-weight:700;white-space:nowrap;text-align:right}
+.sumrow{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:3px 0}.sumrow.total{font-weight:800;font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.pickrow{display:flex;gap:12px;align-items:center}.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:420px){.f2{grid-template-columns:1fr}}
+.linkbtn{border:0;background:none;color:var(--chili);font-weight:700;cursor:pointer;min-height:36px;padding:0 4px}
+.callalt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:700;color:var(--ink);background:var(--card)}.callalt .ico{width:18px;height:18px}
+.done{text-align:center;display:grid;gap:10px;justify-items:center;padding:12px 0 4px}
+.ok-ic{width:72px;height:72px;border-radius:50%;background:color-mix(in srgb,var(--herb) 16%,transparent);color:var(--herb);display:grid;place-items:center}.ok-ic .ico{width:36px;height:36px;stroke-width:2.5}
+.ordno{font:800 22px Archivo,sans-serif;color:var(--ink)}
+.demo-note{margin:0;font-size:13px;background:var(--soft);border-radius:12px;padding:10px 12px;color:var(--mute)}
 .ticket{background:var(--card);border:1px dashed var(--mute);border-radius:12px;padding:14px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace}
 /* mobile action bar */
 .mbar{display:none}
@@ -475,28 +488,44 @@ function slots(){const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()
  if(r&&h>=r[0]&&h<r[1]-.25){out.push(['ASAP','ASAP (about 15 min)']);for(let t=Math.ceil((h+.5)*4)/4;t<=r[1]-.25;t+=.25)out.push([fmt(t),'Today '+fmt(t)])}
  else{let nd=r&&h<r[0]?{day,k:0}:nextOpen(d);const rr=CONFIG.hours[nd.day],lbl=nd.k===0?'Today':nd.k===1?'Tomorrow':DAYS[nd.day];for(let t=rr[0]+.25;t<=rr[1]-.25;t+=.25)out.push([lbl+' '+fmt(t),lbl+' '+fmt(t)])}
  return out}
-function ticket(){const lines=bag.map(b=>`${b.qty} × ${b.name}${b.opt?' ('+b.opt+')':''}${b.ex.length?' + '+b.ex.join(', '):''}${b.note?'\n    Note: '+b.note:''}`);return`PICKUP ORDER — Epic Market & Grill\nPickup: ${pickup||'ASAP'}\n\n${lines.join('\n')}\n\nEstimated subtotal: ${money(sub())}${unpriced()?' + items priced at counter':''}`}
-const sub=()=>bag.reduce((a,b)=>a+b.price*b.qty,0),unpriced=()=>bag.some(b=>!b.price);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sub=()=>bag.reduce((a,b)=>a+b.price*b.qty,0),unpriced=()=>bag.some(b=>!b.price),count=()=>bag.reduce((a,b)=>a+b.qty,0);
+let cust={name:'',phone:''},orderNo='';
+const head=(t,back)=>`<div class="dh">${back?`<button data-back aria-label="Back to bag">${icon('i-l')}</button>`:''}<h3 id="bagT" style="flex:1;${back?'margin-left:12px':''}">${t}</h3><button data-close aria-label="Close">${icon('i-x')}</button></div>`;
+const mods=b=>[b.opt,...b.ex,b.note&&'“'+esc(b.note)+'”'].filter(Boolean).join(' · ');
+const lineItems=()=>bag.map(b=>`<div class="li"><img src="${photoFor(b.id)}" alt="" onerror="this.style.visibility='hidden'"><div><div class="nm">${b.name}</div>${mods(b)?`<div class="mods">${mods(b)}</div>`:''}<div class="qx">Qty ${b.qty}${b.price?' × '+money(b.price):''}</div></div><div class="amt">${b.price?money(b.price*b.qty):'<span class="price na">At counter</span>'}</div></div>`).join('');
+const summary=()=>`<div class="sumrow"><span>Subtotal</span><span>${money(sub())}</span></div><div class="sumrow"><span>Taxes</span><span style="color:var(--mute)">Calculated at pickup</span></div><div class="sumrow total"><span>Estimated total</span><span>${money(sub())}</span></div>${unpriced()?'<p class="note" style="margin:6px 0 0">Plus items priced at the counter.</p>':''}`;
 function renderBag(){const el=$('#bag');
- if(stage==='call'){const call=!CONFIG.ORDER_URL;el.innerHTML=`<div class="dh"><h3 id="bagT">Place your order</h3><button data-close aria-label="Close">${icon('i-x')}</button></div>
-  <div class="db"><p style="margin:0">Your order is <b>not placed yet</b>. Call the counter and read them this ticket — they'll have it ready for pickup.</p>
-  <div class="ticket" id="tk"></div><button class="btn ghost" data-copy style="color:var(--ink)">Copy order</button><span id="copied" class="note" role="status"></span>
-  <p class="note">Demo note: once online ordering is connected, this button sends the order straight to the kitchen.</p></div>
-  <div class="df"><a class="btn go" href="${CONFIG.tel}" data-cta="bag-call">${icon('i-phone')}Call ${CONFIG.phone}</a><button class="btn ghost" data-back style="color:var(--ink)">Back to bag</button></div>`;$('#tk').textContent=ticket();return}
+ if(stage==='done'){el.innerHTML=head('Order submitted')+`<div class="db"><div class="done"><span class="ok-ic">${icon('i-check')}</span><h3 style="font-size:24px">Thanks, ${esc(cust.name.split(' ')[0])}!</h3><p style="margin:0;color:var(--mute)">Order <span class="ordno">#${orderNo}</span></p><p style="margin:0">Pickup <b>${pickup}</b> at 25350 Pleasant Valley Rd, Ste 100</p></div>
+  <div class="ck-sec"><p class="ck-h">${count()} item${count()>1?'s':''}</p>${lineItems()}<div style="margin-top:8px">${summary()}</div></div>
+  <p class="demo-note"><b>Demo preview:</b> this order wasn't sent anywhere. On the live site, Submit sends it straight to the kitchen through the restaurant's ordering system (Toast, Square, Clover and so on), and the customer gets a text when it's ready.</p></div>
+  <div class="df"><button class="btn go" data-finish>Done</button><a class="callalt" href="${CONFIG.tel}" data-cta="done-call">${icon('i-phone')}Questions? Call ${CONFIG.phone}</a></div>`;return}
+ if(stage==='checkout'){const s=slots();if(!s.find(x=>x[0]===pickup))pickup=s[0]?s[0][0]:'';
+  el.innerHTML=head('Checkout',true)+`<div class="db">
+  <div class="ck-sec"><p class="ck-h">Pickup</p><div class="pickrow"><span class="mini" style="width:44px;height:44px">${icon('i-pin')}</span><div><b>Epic Market &amp; Grill</b><br><small style="color:var(--mute)">25350 Pleasant Valley Rd, Ste 100, Chantilly</small></div></div>
+   <label style="margin-top:12px">Pickup time<select id="pt">${s.map(x=>`<option value="${x[0]}" ${x[0]===pickup?'selected':''}>${x[1]}</option>`).join('')}</select></label></div>
+  <div class="ck-sec"><div style="display:flex;justify-content:space-between;align-items:center"><p class="ck-h" style="margin:0">Your order · ${count()} item${count()>1?'s':''}</p><button class="linkbtn" data-back>Edit</button></div>${lineItems()}</div>
+  <div class="ck-sec">${summary()}</div>
+  <div class="ck-sec"><p class="ck-h">Your details</p><div class="f2"><label>Name<input id="cName" autocomplete="name" value="${esc(cust.name)}"></label><label>Mobile<input id="cPhone" type="tel" autocomplete="tel" value="${esc(cust.phone)}" placeholder="(703) 555-0123"></label></div><p class="err" id="ckErr" role="alert" style="margin:8px 0 0"></p><p class="note" style="margin:6px 0 0">We'll text you when it's ready.</p></div></div>
+  <div class="df"><button class="btn go" data-submit data-cta="bag-submit">Submit order · ${money(sub())}</button><a class="callalt" href="${CONFIG.tel}" data-cta="checkout-call">${icon('i-phone')}Prefer to call? ${CONFIG.phone}</a></div>`;return}
  if(!bag.length){el.innerHTML=`<div class="dh"><h3 id="bagT">Your pickup bag</h3><button data-close aria-label="Close">${icon('i-x')}</button></div><div class="db"><p class="empty">Your bag is empty.<br>Start with a house favorite.</p>${M.filter(i=>i.fav).slice(0,3).map(i=>`<button class="btn ghost" style="color:var(--ink)" data-qv="${i.id}">${i.n}</button>`).join('')}</div>`;return}
  const s=slots();if(!s.find(x=>x[0]===pickup))pickup=s[0]?s[0][0]:'';
  el.innerHTML=`<div class="dh"><h3 id="bagT">Your pickup bag</h3><button data-close aria-label="Close">${icon('i-x')}</button></div>
- <div class="db"><div>${bag.map((b,i)=>`<div class="line"><b>${b.name}</b><span class="price${b.price?'':' na'}">${b.price?money(b.price*b.qty):'At counter'}</span>${b.opt||b.ex.length||b.note?`<small>${[b.opt,...b.ex,b.note&&'“'+b.note+'”'].filter(Boolean).join(' · ')}</small>`:''}<div class="qty"><button data-bq="${i}" data-d="-1" aria-label="Less">−</button><b>${b.qty}</b><button data-bq="${i}" data-d="1" aria-label="More">+</button></div></div>`).join('')}</div>
+ <div class="db"><div>${bag.map((b,i)=>`<div class="line"><b>${b.name}</b><span class="price${b.price?'':' na'}">${b.price?money(b.price*b.qty):'At counter'}</span>${mods(b)?`<small>${mods(b)}</small>`:''}<div class="qty"><button data-bq="${i}" data-d="-1" aria-label="Less">−</button><b>${b.qty}</b><button data-bq="${i}" data-d="1" aria-label="More">+</button></div></div>`).join('')}</div>
  <label>Pickup time<select id="pt">${s.map(x=>`<option value="${x[0]}" ${x[0]===pickup?'selected':''}>${x[1]}</option>`).join('')}</select></label></div>
- <div class="df"><div class="tot"><span>Estimated subtotal</span><span>${money(sub())}</span></div>${unpriced()?'<small class="note" style="margin:0">Some items are priced at the counter.</small>':''}<small class="note" style="margin:0">Tax not included.</small>
- <button class="btn go" data-checkout data-cta="bag-checkout">${CONFIG.ORDER_URL?'Place Order':'Continue to place order'}</button></div>`}
+ <div class="df"><div class="tot"><span>Estimated subtotal</span><span>${money(sub())}</span></div>${unpriced()?'<small class="note" style="margin:0">Some items are priced at the counter.</small>':''}<small class="note" style="margin:0">Tax calculated at pickup.</small>
+ <button class="btn go" data-checkout data-cta="bag-checkout">${CONFIG.ORDER_URL?'Place Order':'Checkout'}</button></div>`}
 function openBag(){stage='bag';renderBag();openD($('#bag'))}
 $('#bag').addEventListener('change',e=>{if(e.target.id==='pt')pickup=e.target.value});
+$('#bag').addEventListener('input',e=>{if(e.target.id==='cName')cust.name=e.target.value;if(e.target.id==='cPhone')cust.phone=e.target.value});
 $('#bag').addEventListener('click',e=>{if(e.target.closest('[data-close]'))return closeD();
  const q=e.target.closest('[data-bq]');if(q){const b=bag[+q.dataset.bq];b.qty+= +q.dataset.d;if(b.qty<1)bag.splice(+q.dataset.bq,1);save();renderBag();return}
- if(e.target.closest('[data-checkout]')){if(CONFIG.ORDER_URL){window.location.href=CONFIG.ORDER_URL;return}stage='call';renderBag();return}
+ if(e.target.closest('[data-checkout]')){if(CONFIG.ORDER_URL){window.location.href=CONFIG.ORDER_URL;return}stage='checkout';renderBag();return}
  if(e.target.closest('[data-back]')){stage='bag';renderBag();return}
- if(e.target.closest('[data-copy]')){const t=ticket();try{navigator.clipboard.writeText(t).then(()=>$('#copied').textContent='Copied.',()=>$('#copied').textContent='Copy blocked here — select the ticket text instead.')}catch(err){$('#copied').textContent='Copy blocked here — select the ticket text instead.'}}});
+ if(e.target.closest('[data-submit]')){cust.name=$('#cName').value.trim();cust.phone=$('#cPhone').value.trim();const miss=[];if(!cust.name)miss.push('name');if(cust.phone.replace(/\D/g,'').length<10)miss.push('a 10-digit mobile number');
+  if(miss.length){$('#ckErr').textContent='Please add your '+miss.join(' and ')+'.';(cust.name?$('#cPhone'):$('#cName')).focus();return}
+  orderNo='E'+String(Math.floor(1000+Math.random()*9000));stage='done';renderBag();$('#bag .db').scrollTop=0;return}
+ if(e.target.closest('[data-finish]')){bag=[];save();stage='bag';closeD();return}});
 
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open-bag]');if(o){e.preventDefault();openBag();return}
  const v=e.target.closest('[data-qv]');if(v&&!v.closest('.drawer.on #qv')){quickView(v.dataset.qv);return}
