@@ -77,7 +77,7 @@ header.open .mnav{display:block}
 .ph{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(140deg,#F6E3D2,#E9B79E 60%,#C84B31);color:#7A2E1C}
 .ph svg{width:64px;height:64px;stroke-width:1.5}
 .ph small{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:600;color:#5E2516;background:rgba(255,255,255,.7);padding:2px 8px;border-radius:6px}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.ph.has img{opacity:1}.ph.has>svg,.ph.has small{display:none}.ph .samp{display:none;position:absolute;right:8px;bottom:8px;z-index:1;font:600 11px/1 Inter;font-style:normal;color:#fff;background:rgba(0,0,0,.45);padding:4px 7px;border-radius:6px}.ph.has .samp{display:block}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.ph.has img{opacity:1}.ph.has>svg,.ph.has small{display:none!important}.ph .samp{display:none;position:absolute;right:8px;bottom:8px;z-index:1;font:600 11px/1 Inter;font-style:normal;color:#fff;background:rgba(0,0,0,.45);padding:4px 7px;border-radius:6px}.ph.has .samp{display:block}
 .badge{z-index:1;position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--dark);color:#fff}
 .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .body p{margin:0;color:var(--mute);font-size:15px}
@@ -199,7 +199,7 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr
 <section class="hero band">
  <div class="wrap">
   <div>
-   <span class="pill"><span class="stars">★★★★★</span> <span><b>4.7</b> <span data-i="onG">on Google · 200+ reviews</span></span></span>
+   <span class="pill"><span class="stars">★★★★★</span> <span><b>4.7</b> <span data-i="onG">on Google · 209 reviews</span></span></span>
    <h1 data-i="h1">Hearty breakfasts, grilled classics &amp; <em>authentic Salvadoran</em> favorites</h1>
    <p class="lede" data-i="lede">Made fresh to order in Chantilly — big portions, fair prices, and fast, friendly service. Call ahead and it's ready when you walk in.</p>
    <div class="status"><span class="dot" id="openDot">Open now</span><span>Mon–Fri 7AM–5PM · Sat 7AM–4PM · Sun closed</span></div>
@@ -386,7 +386,7 @@ const QUOTES=[
 {w:'castillo c.',src:'Google',r:5,html:'“Buen servicio y rica comida lo Recomiendo A+10”<br><small>Great service and tasty food — 10/10 recommend.</small>'},
 {w:'Ana G. M.',src:'Google',r:5,html:'5/5 food · 5/5 service · 5/5 atmosphere on a lunch visit.'},
 {w:'Kareen R.',src:'Uber Eats',r:0,html:'Fresh breakfast and lunch, handmade burgers and fresh salads.'}];
-const ES={nMenu:'Menú',nCat:'Catering y Mercado',nRev:'Reseñas',nVisit:'Horario y Ubicación',order:'Ordenar para Recoger',onG:'en Google · más de 200 reseñas',
+const ES={nMenu:'Menú',nCat:'Catering y Mercado',nRev:'Reseñas',nVisit:'Horario y Ubicación',order:'Ordenar para Recoger',onG:'en Google · 209 reseñas',
 h1:'Desayunos abundantes, clásicos a la parrilla y auténticos platos salvadoreños',lede:'Hecho al momento en Chantilly — porciones generosas, precios justos y servicio rápido y amable. Llame antes y estará listo cuando llegue.',
 dir:'Cómo Llegar',dirS:'Llegar',orCall:'O llame antes:',t1:'Hecho al momento',t2:'Porciones generosas',t3:'Negocio familiar de mujeres',t4:'Servicio de catering',call:'Llamar',
 favH:'Lo que todos piden',favP:'Los platos favoritos de nuestros clientes. Toque para agregarlos a su pedido.',revH:'Por qué Chantilly nos quiere',revN:'209 reseñas en Google',fuss:'Pruébelo usted mismo — Ordenar',
