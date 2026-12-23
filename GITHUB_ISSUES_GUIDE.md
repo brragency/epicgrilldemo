@@ -168,23 +168,22 @@ Keep titles short, imperative, and specific (max ~70 chars). Do **not** put `[Fe
 
 ## 5. Label Taxonomy
 
-Keep labels minimal and orthogonal to Issue Types (`Task`, `Bug`, `Feature`). Only apply labels that exist in the repo; if a needed label does not exist yet, ask the user before inventing a new naming scheme.
+These are the **verified labels currently configured** in `brragency/epicgrilldemo`. Only apply labels that exist in the repo; if you later add custom labels on GitHub, update this table.
 
-| Category | Label | Meaning |
-| --- | --- | --- |
-| **Area** | `area:content` | Copy, menu items (`M`), prices, reviews (`STORIES`/`QUOTES`), Spanish strings (`ES`) |
-| | `area:media` | Photos in `images/`, hero backdrop, dish marquee assets |
-| | `area:ui` | Layout, CSS, responsive/mobile styling, accessibility |
-| | `area:checkout` | Bag, tax calculation, ordering flow, checkout confirmation |
-| | `area:config` | `CONFIG` values (hours, phone, map embed, external URLs, form endpoints) |
-| | `area:docs` | `README.md`, guides, tracking docs |
-| **Priority** | `priority:high` | Blocks launch, breaks core flow, or client-urgent |
-| | `priority:medium` | Planned work for current milestone |
-| | `priority:low` | Nice-to-have / polish / backlog |
-| **State** | `blocked` | Waiting on external input (e.g., client prices, real photos, URLs, form endpoint) |
-| | `needs-confirmation` | Implemented with placeholder/sample data pending client approval |
+| Label | Color | GitHub Description | How to Use |
+| --- | --- | --- | --- |
+| `bug` | `#d73a4a` | Something isn't working | Optional alongside Issue Type `Bug` (native `Bug` type is primary) |
+| `enhancement` | `#a2eeef` | New feature or request | Optional alongside Issue Type `Feature` (native `Feature` type is primary) |
+| `documentation` | `#0075ca` | Improvements or additions to documentation | `README.md`, guides, tracking docs |
+| `question` | `#d876e3` | Further information is requested | Blocked/waiting on client info, approvals, or open decisions (comment who/what is needed) |
+| `help wanted` | `#008672` | Extra attention is needed | Needs review, client feedback, or extra attention |
+| `good first issue` | `#7057ff` | Good for newcomers | Small, isolated, low-risk tasks |
+| `duplicate` | `#cfd3d7` | This issue or pull request already exists | Pair with closing `state_reason: "duplicate"` and `duplicate_of` |
+| `invalid` | `#e4e669` | This doesn't seem right | Out-of-scope or incorrect report; pair with `state_reason: "not_planned"` |
+| `wontfix` | `#ffffff` | This will not be worked on | Intentionally declined/deferred; pair with `state_reason: "not_planned"` |
 
-> **Note:** When marking an issue `blocked`, always post a comment stating **who/what** it is waiting on and **what unblocks it**.
+> **Note:** When using `question` to flag an issue waiting on external input (e.g., confirmed hours, online ordering URL, real menu prices/photos, form endpoint), always post a comment stating **who/what** it is waiting on and **what unblocks it**.
+> Do **not** invent or apply unlisted labels (e.g. `area:*`, `priority:*`, `blocked`) unless they are first created in `https://github.com/brragency/epicgrilldemo/labels` and added here.
 
 ---
 
@@ -221,7 +220,7 @@ When interacting with GitHub via **GitHub MCP Server**:
   - Agents must rely on Section 6 (or ask the user) for milestone numbers and remind the user to create/close milestones in the GitHub UI.
 - **GitHub Projects v2 Boards:** The GitHub MCP Server has **no** tool to add issues to a Project board or move board status columns.
   - After creating or closing issues, remind the user if they need to sync items/columns on their GitHub Project board (or enable built-in GitHub Project workflows: *Auto-add to project*, *Item closed → Done*).
-- **Labels Creation:** Check existing labels before applying; do not assume a label exists if creation fails.
+- **Labels CRUD:** The GitHub MCP Server only exposes `get_label` (lookup by exact name); it has **no** tool to list, create, update, or delete labels. Only apply labels listed in Section 5 (verified with `get_label`).
 - **Fallback:** If GitHub MCP is unavailable in a given chat, output the exact ready-to-paste issue title, type, labels, milestone, and markdown body in your reply so the user can paste it into GitHub without losing discipline.
 
 ---
