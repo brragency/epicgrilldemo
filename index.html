@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Epic Market & Grill</title>
 <meta name="description" content="Family-owned grill & market in Chantilly, VA. Made-to-order breakfast burritos, burgers, Philly steaks, tacos & pupusas. 4.7★ on Google.">
+<script
+  src="https://js.sentry-cdn.com/81fd51f28e33e238984600db6ed7d490.min.js"
+  crossorigin="anonymous"
+></script>
+<script>
+  window.sentryOnLoad = function () {
+    Sentry.init({
+      environment: location.hostname === 'localhost' || location.protocol === 'file:'
+        ? 'development'
+        : 'production',
+      tracesSampleRate: 0.1,
+    });
+  };
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Epic Market & Grill","telephone":"+1-703-327-9491","address":{"@type":"PostalAddress","streetAddress":"25350 Pleasant Valley Rd STE 100","addressLocality":"Chantilly","addressRegion":"VA","postalCode":"20152","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":38.9154529,"longitude":-77.4724245},"servesCuisine":["American","Salvadoran","Mexican"],"priceRange":"$$","acceptsReservations":false,"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"07:00","closes":"16:00"}]}</script>
